@@ -1,10 +1,12 @@
 import static karel.Karel.*;
 
 import java.awt.Color;
+import karel.Direction;
 import karel.Robot;
 
-// Karel 2.0: robots are objects. "new Robot(...)" creates one; each robot has its own position, direction and colour.
+// Robots are objects (since Karel 1.5.0). "new Robot(...)" creates one; each robot has its own position, direction and colour.
 // new Robot(x, y, colour): column x and row y, both counted from 0 (row 0 is the top row); the robot faces east
+// new Robot(x, y, Direction.NORTH, colour): the robot faces north
 // Commands and conditions as for Karel, with the robot in front: robot1.moveForward(); robot2.frontIsClear()
 // Colours: Color.RED, Color.BLUE, Color.ORANGE, ... or your own: new Color(255, 136, 0)
 void main() {
@@ -14,10 +16,10 @@ void main() {
             ..........
             """);
     Robot robot1 = new Robot(0, 0, Color.RED);
-    Robot robot2 = new Robot(0, 2, Color.BLUE);
+    Robot robot2 = new Robot(0, 2, Direction.EAST, Color.BLUE);
     robot1.moveForward();
     robot2.moveForward();
     robot2.moveForward();
-    System.out.println(robot1);
-    System.out.println(robot2);
+    IO.println(robot1);
+    IO.println(robot2);
 }

@@ -33,8 +33,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Random;
+import java.util.TreeMap;
 import java.util.function.Supplier;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -51,7 +55,7 @@ import javax.swing.UnsupportedLookAndFeelException;
 
 /// Karel the Robot for PROG1 (THU), plain Java 25 with Swing, no libraries.
 ///
-/// Version 2.0.0 (2026-12-01). Semantic versioning: major = commands change
+/// Version 1.5.0 (2026-12-01). Semantic versioning: major = commands change
 /// incompatibly, minor = new worlds or features, patch = fixes.
 ///
 /// Usage in a compact source file next to the folder `karel`:
@@ -86,14 +90,15 @@ import javax.swing.UnsupportedLookAndFeelException;
 /// `-Dkarel.snapshotGoal=true`) saves the start world as an image and exits;
 /// `-Dkarel.snapshotEnd=true` saves the goal state instead.
 ///
-/// Since 2.0.0 a program can also create robots as objects, each with its own
+/// Since 1.5.0 a program can also create robots as objects, each with its own
 /// position, direction and colour (class `Robot`, e.g.
 /// `Robot robot1 = new Robot(0, 0, Color.RED);`); a world for robots only may
-/// have no Karel in its map.
+/// have no Karel in its map. A goal map can name robots in extra lines after
+/// the map, e.g. `robot 1 at (3, 0) facing east`.
 public final class Karel {
 
     // [impl->req~dev.version~1]
-    public static final String VERSION = "2.0.0";
+    public static final String VERSION = "1.5.0";
     public static final String RELEASE_DATE = "2026-12-01";
 
     /// Thrown when Karel cannot carry out a command.
@@ -681,13 +686,26 @@ public final class Karel {
         int y;
         int dir;
 
+        /// Robots named in the map (goal maps): number from 1 to `x, y, direction`.
+        // [impl->req~robot.goal~1]
+        final Map<Integer, int[]> robots = new TreeMap<>();
+
         // [impl->req~world.text-map~1]
         State(String map) {
             String[] rows = map.strip().split("\\R");
             int underKarel = 0;
-            if (rows[rows.length - 1].strip().startsWith("karel on ")) {
-                underKarel = Integer.parseInt(rows[rows.length - 1].strip()
-                        .substring("karel on ".length()));
+            // trailing lines: "karel on n" and, since 1.5.0, "robot n at (x, y) facing d"
+            while (rows.length > 1) {
+                String last = rows[rows.length - 1].strip();
+                Matcher m = ROBOT_LINE.matcher(last);
+                if (last.startsWith("karel on ")) {
+                    underKarel = Integer.parseInt(last.substring("karel on ".length()));
+                } else if (m.matches()) {
+                    robots.put(Integer.parseInt(m.group(1)),
+                            new int[] {Integer.parseInt(m.group(2)), Integer.parseInt(m.group(3)), Arrays.asList(DIRECTIONS).indexOf(m.group(4))});
+                } else {
+                    break;
+                }
                 rows = Arrays.copyOf(rows, rows.length - 1);
             }
             height = rows.length;
@@ -774,6 +792,10 @@ public final class Karel {
         }
     }
 
+    /// A robot line of a map, as printed by `Robot.toString`: `robot 1 (red) at
+    /// (3, 0) facing east`; the colour is optional.
+    private static final Pattern ROBOT_LINE = Pattern.compile("robot (\\d+)(?: \\([^)]*\\))? at \\((\\d+), (\\d+)\\) facing (east|north|west|south)");
+
     static final Object LOCK = new Object();
     // [impl->req~dev.headless~1]
     private static final boolean HEADLESS = Boolean.getBoolean("karel.headless");
@@ -804,7 +826,7 @@ public final class Karel {
     // [impl->req~robot.history~1]
     private record Snapshot(String map, int[] robots) {}
 
-    /// The robots created by the program, in creation order (since 2.0.0).
+    /// The robots created by the program, in creation order (since 1.5.0).
     static final List<Robot> ROBOTS = new ArrayList<>();
 
     /// The robots as shown in the window: `x, y, direction` triples, as in `Snapshot`.
@@ -912,7 +934,7 @@ public final class Karel {
                 .orElse(null));
         worldName = name;
         taskText = maps.text();
-        System.out.println(worldName + ": " + taskText);
+        IO.println(worldName + ": " + taskText);
         state = new State(maps.start());
         goal = maps.goal() == null ? null : new State(maps.goal());
         if (goal != null && (goal.width != state.width || goal.height != state.height)) {
@@ -1287,7 +1309,7 @@ public final class Karel {
             } else if (goal == null) {
                 message = "Program ended after " + steps + " steps (own world without goal)";
                 color = Color.BLACK;
-            } else if (state.toMap().equals(goal.toMap())) {
+            } else if (state.toMap().equals(goal.toMap()) && robotDifferences().isEmpty()) {
                 message = "Goal reached in " + steps + " steps";
                 color = new Color(0x2E7D32);
             } else {
@@ -1295,11 +1317,11 @@ public final class Karel {
                 color = Color.RED.darker();
             }
         }
-        System.out.println(worldName + ": " + message);
+        IO.println(worldName + ": " + message);
         if (HEADLESS) {
-            System.out.print(state.toMap());
             synchronized (LOCK) {
-                ROBOTS.forEach(System.out::println);
+                IO.print(state.toMap());
+                ROBOTS.forEach(IO::println);
             }
         } else {
             finalMessage = message;
@@ -1439,7 +1461,49 @@ public final class Karel {
         } else if (state.dir != goal.dir) {
             parts.add("Karel should face " + DIRECTIONS[goal.dir]);
         }
+        parts.addAll(robotDifferences());
         return String.join(", ", parts) + " (tick \"Show goal\")";
+    }
+
+    /// Robots of the goal map that are missing, elsewhere or facing another way;
+    /// robots without a goal line may end anywhere. Call with `LOCK` held.
+    // [impl->req~robot.goal~1]
+    private static List<String> robotDifferences() {
+        List<String> parts = new ArrayList<>();
+        for (Entry<Integer, int[]> e : goal.robots.entrySet()) {
+            int n = e.getKey();
+            int[] want = e.getValue();
+            if (n > ROBOTS.size()) {
+                parts.add("robot " + n + " was not created");
+                continue;
+            }
+            Robot r = ROBOTS.get(n - 1);
+            if (r.x != want[0] || r.y != want[1]) {
+                parts.add(r.name + " is not at the goal position");
+            } else if (r.dir != want[2]) {
+                parts.add(r.name + " should face " + DIRECTIONS[want[2]]);
+            }
+        }
+        return parts;
+    }
+
+    /// The shown world as text: the map and, since 1.5.0, a line per robot, so
+    /// that a copied map can serve as a goal with robots.
+    // [impl->req~robot.goal~1]
+    private static String mapWithRobots() {
+        StringBuilder sb = new StringBuilder(state.toMap());
+        for (int i = 0; i + 2 < shownRobots.length; i += 3) {
+            sb.append("robot ")
+              .append(i / 3 + 1)
+              .append(" at (")
+              .append(shownRobots[i])
+              .append(", ")
+              .append(shownRobots[i + 1])
+              .append(") facing ")
+              .append(DIRECTIONS[shownRobots[i + 2]])
+              .append('\n');
+        }
+        return sb.toString();
     }
 
     // ------------------------------------------------------------------ window
@@ -1498,7 +1562,7 @@ public final class Karel {
         copyMap.addActionListener(e -> {
             String text;
             synchronized (LOCK) {
-                text = state.toMap();
+                text = mapWithRobots();
             }
             Toolkit.getDefaultToolkit()
                     .getSystemClipboard()
@@ -1656,6 +1720,14 @@ public final class Karel {
             }
             if (goal.hasKarel()) {
                 g.drawPolygon(robot(goal.x, goal.y, goal.dir, 0.44));
+            }
+            for (int[] r : goal.robots.values()) {
+                if (r[0] >= 0
+                        && r[1] >= 0
+                        && r[0] < s.width
+                        && r[1] < s.height) {
+                    g.drawPolygon(robot(r[0], r[1], r[2], 0.44));
+                }
             }
         }
     }

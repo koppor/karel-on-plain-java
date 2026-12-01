@@ -32,7 +32,7 @@ Needs: req
 
 `feat~robots~1`
 
-Since 2.0.0 a program can create robots as objects, `new Robot(x, y, colour)`; several robots share one world, each with its own position,
+Since 1.5.0 a program can create robots as objects, `new Robot(x, y, colour)`; robots share one world, each with its own position,
 direction and colour, and understand the same commands and conditions as Karel.
 
 Needs: req
@@ -320,10 +320,33 @@ Covers:
 
 * `feat~robots~1`
 
+`req~robot.direction~1`
+
+The enum `Direction` (`EAST`, `NORTH`, `WEST`, `SOUTH`) gives a robot its direction: `new Robot(x, y, direction, colour)` and
+`getDirection()`.
+
+Needs: impl
+
+Covers:
+
+* `feat~robots~1`
+
+`req~robot.goal~1`
+
+A goal map can name robots in lines after the map, `robot n at (x, y) facing d` (as printed by `toString`, the colour in brackets is
+optional); robot n is the n-th robot the program creates. The goal is reached only if every named robot exists and stands there,
+facing that way; robots without a line may end anywhere. Show goal draws the named robots, Copy map writes a line per shown robot.
+
+Needs: impl
+
+Covers:
+
+* `feat~robots~1`
+
 `req~robot.world-without-karel~1`
 
 A map may contain no Karel (a world for robots only); the static commands then stop the program with a message that points to the robots.
-Maps with Karel and the goal check keep their meaning; robots are not part of the goal.
+Maps with Karel keep their meaning.
 
 Needs: impl
 

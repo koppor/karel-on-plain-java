@@ -7,7 +7,7 @@ import java.util.Locale;
 import karel.Karel.KarelException;
 import karel.Karel.State;
 
-/// A robot in the world opened by `openWorld` (since Karel 2.0.0). A program
+/// A robot in the world opened by `openWorld` (since Karel 1.5.0). A program
 /// can create several robots; each one has its own position, direction and
 /// colour and understands the same commands and conditions as Karel.
 ///
@@ -27,12 +27,13 @@ import karel.Karel.State;
 ///     robot1.moveForward();
 ///     robot2.moveForward();
 ///     robot2.moveForward();
-///     System.out.println(robot1);
+///     IO.println(robot1);
 /// }
 /// ```
 ///
 /// Positions are column `x` and row `y` of the map, both counted from 0; row 0
-/// is the top row. Robots do not block each other.
+/// is the top row. Robots do not block each other. A goal map names the robots
+/// by number in lines after the map, e.g. `robot 1 at (3, 0) facing east`.
 public final class Robot {
 
     int x;
@@ -46,12 +47,23 @@ public final class Robot {
     /// `new Robot(0, 0, Color.RED)`. Call `openWorld` first.
     // [impl->req~robot.create~1]
     public Robot(int x, int y, Color color) {
+        this(x, y, Direction.EAST, color);
+    }
+
+    /// Creates a robot like `Robot(x, y, color)`, facing `direction`, e.g.
+    /// `new Robot(0, 0, Direction.NORTH, Color.RED)`.
+    // [impl->req~robot.direction~1]
+    public Robot(int x, int y, Direction direction,
+                 Color color) {
+        if (direction == null) {
+            throw new KarelException("A robot needs a direction, e.g. Direction.EAST");
+        }
         if (color == null) {
             throw new KarelException("A robot needs a colour, e.g. Color.RED");
         }
         this.x = x;
         this.y = y;
-        this.dir = 0;
+        this.dir = direction.ordinal();
         this.color = color;
         this.name = "robot "
                     + (Karel.robotCount() + 1)
@@ -190,6 +202,14 @@ public final class Robot {
     public int getY() {
         synchronized (Karel.LOCK) {
             return y;
+        }
+    }
+
+    /// Direction the robot faces.
+    // [impl->req~robot.direction~1]
+    public Direction getDirection() {
+        synchronized (Karel.LOCK) {
+            return Direction.values()[dir];
         }
     }
 

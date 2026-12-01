@@ -19,7 +19,7 @@ foreach ($f in Get-ChildItem -Recurse -File "$k\intellij") {
     New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
     (Get-Content $f.FullName -Raw).Replace("KarelExercise01", $name) | Set-Content -NoNewline -Encoding utf8 $target
 }
-Copy-Item "$k\src\karel\Karel.java", "$k\src\karel\Robot.java" "$stage\src\karel\"
+Copy-Item "$k\src\karel\*.java" "$stage\src\karel\"
 Copy-Item "$k\src\FirstKarelProgram.java", "$k\src\FirstRobots.java" "$stage\src\"
 Remove-Item "$k\$name-v*.zip" -ErrorAction SilentlyContinue
 Add-Type -AssemblyName System.IO.Compression.FileSystem
