@@ -10,7 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 ### Added
 
 - Robots as objects: `new Robot(x, y, colour)` or `new Robot(x, y, direction, colour)` creates a robot in the open world; a program can create more than one, each with its own position, direction and colour (`java.awt.Color`). A robot has Karel's commands, conditions and sonar as instance methods, for example `robot1.moveForward()`, plus `getX()`, `getY()`, `getDirection()`, `getColor()` and `toString()`.
-- Enum `Direction` with `EAST`, `NORTH`, `WEST`, `SOUTH`.
+- The enum `Direction` with `EAST`, `NORTH`, `WEST`, `SOUTH`.
 - Goal check for robots: a goal map names robots in lines after the map, `robot 1 at (4, 0) facing east`; Show goal draws them, Copy map writes them.
 - `src/FirstRobots.java`: a starter with two robots.
 - A map without Karel is a world for robots.
