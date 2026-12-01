@@ -24,6 +24,12 @@ jobs:
           javac -Xlint:all -Werror -d out src/karel/*.java
       - name: Formatting of the engine (Netflix jfmt)
         run: ./jfmt.sh --check
+      - name: IO.println, not System.out (Java 25)
+        run: |
+          if grep -rn --include='*.java' --include='*.md' 'System\.out\.' src README.md; then
+            echo "::error::use IO.println / IO.print instead of System.out"
+            exit 1
+          fi
       - name: Run starter program headless
         run: java -Dkarel.headless=true -cp out src/FirstKarelProgram.java
       - name: Run robot starter headless
