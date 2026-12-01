@@ -8,6 +8,8 @@ every release is in `CHANGELOG.md`. Rules for agent sessions: `AGENTS.md`.
 | Path                         | Content                                                                                                                                                                                                                           | handed out                                  |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | `src/karel/Karel.java`       | the engine, one file: worlds (text maps and generators), task texts (in `WorldMaps`), commands, conditions, sonar, window, goal check, headless mode, snapshots; version in the header                                            | yes (in the ZIP)                            |
+| `src/karel/Robot.java`       | robots as objects (since 2.0.0): position, direction, colour, commands and conditions as instance methods; uses the world, window and history of `Karel.java`                                                                     | yes (in the ZIP)                            |
+| `src/FirstRobots.java`       | the starter for robots: an own world without Karel, two robots                                                                                                                                                                    | yes (in the ZIP)                            |
 | `src/FirstKarelProgram.java` | the starter file: three commands in `DEFUSE_ONE_BOMB`, the lists of commands, conditions and sonar as comments; students copy it per task                                                                                         | yes (in the ZIP)                            |
 | `Karel-v1.3.1.zip`           | the complete IntelliJ project students open (`.idea/`, `Karel.iml`, `src/`), no top-level folder; the extracted folder has the ZIP's name                                                                                         | yes                                         |
 | `intellij/`                  | template for the ZIP: `.idea/misc.xml` (JDK 25, language level 25), `modules.xml`, run configuration, `.iml` with source folder `src`; the name `KarelExercise01` in the template files is a placeholder replaced by the ZIP name | –                                           |
@@ -17,7 +19,7 @@ every release is in `CHANGELOG.md`. Rules for agent sessions: `AGENTS.md`.
 
 ## Build, test, release
 
-- Compile: `javac -Xlint:all -d <classes> src/karel/Karel.java` (JDK 25 or newer; compact source files need 25).
+- Compile: `javac -Xlint:all -d <classes> src/karel/*.java` (JDK 25 or newer; compact source files need 25).
 - Test a solution without window and delay: `java -Dkarel.headless=true [-Dkarel.seed=<n>] -cp <classes> solutions/<World>.java`
   prints the task text, the result and the final map. Run all solutions, random worlds with at least three seeds, before every release.
 - Version: `Karel.VERSION` and `Karel.RELEASE_DATE` plus the header comment, shown in the window title. Semantic versioning: major = commands
@@ -83,7 +85,7 @@ Visual Studio Code users get both as recommended extensions (`.vscode/extensions
 
 ## Style
 
-- Java: [Netflix jfmt](https://github.com/Netflix/jfmt) (Oracle conventions, 4 spaces), `{` on the same line, braces also around one-line bodies. Identifiers and comments in English. The tool formats the engine: `./jfmt.sh` formats `src/karel/Karel.java`, `./jfmt.sh --check` is what CI runs (jar from Maven Central, version and checksum pinned in the script). The starter and the sample solutions follow the same conventions by hand: jfmt would expand `import static karel.Karel.*;` into single imports, and that line is part of what students learn.
+- Java: [Netflix jfmt](https://github.com/Netflix/jfmt) (Oracle conventions, 4 spaces), `{` on the same line, braces also around one-line bodies. Identifiers and comments in English. The tool formats the engine: `./jfmt.sh` formats `src/karel/Karel.java` and `src/karel/Robot.java`, `./jfmt.sh --check` is what CI runs (jar from Maven Central, version and checksum pinned in the script). The starter and the sample solutions follow the same conventions by hand: jfmt would expand `import static karel.Karel.*;` into single imports, and that line is part of what students learn.
 - Doc comments as `///` Markdown doc comments (JEP 467), not `/** ... */`: backticks for code, fenced ```java blocks for examples. IntelliJ renders them in the quick documentation popup.
 - Solutions follow the course rules: store a result in a variable, then use it (no nested calls); one method per idea; names are verbs.
 - Locale: never call `toLowerCase()`/`toUpperCase()`/`String.format` without a locale; use `Locale.ROOT` (a Turkish student machine turned `FILL_THE_HOLES` into `fıll_the_holes`, 1.3.1). CI runs the starter with `-Duser.language=tr -Duser.country=TR`.

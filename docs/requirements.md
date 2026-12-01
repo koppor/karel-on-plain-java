@@ -30,6 +30,13 @@ A window shows the world step by step so that students see what their program do
 
 Needs: req
 
+`feat~robots~1`
+
+Since 2.0.0 a program can create robots as objects, `new Robot(x, y, colour)`; several robots share one world, each with its own position,
+direction and colour, and understand the same commands and conditions as Karel.
+
+Needs: req
+
 `feat~developer~1`
 
 Teachers can run programs without a window, fix random worlds, and render world images for slides.
@@ -278,6 +285,72 @@ Needs: impl
 Covers:
 
 * `feat~window~1`
+
+### Robots
+
+`req~robot.create~1`
+
+`new Robot(x, y, colour)` places a robot on the free cell in column `x` and row `y` (both from 0, row 0 at the top), facing east, after
+`openWorld`; outside the world, on a wall, without a colour, or before `openWorld` it stops the program with a message.
+
+Needs: impl
+
+Covers:
+
+* `feat~robots~1`
+
+`req~robot.commands~1`
+
+A robot has the commands, conditions and sonar of Karel as instance methods (`robot1.moveForward()`); robots do not block each other; error
+messages name the robot by number and colour, e.g. `robot 2 (blue) cannot move forward: wall ahead`.
+
+Needs: impl
+
+Covers:
+
+* `feat~robots~1`
+
+`req~robot.state~1`
+
+`getX()`, `getY()` and `getColor()` return the robot's state; `toString()` gives e.g. `robot 1 (red) at (3, 0) facing east`.
+
+Needs: impl
+
+Covers:
+
+* `feat~robots~1`
+
+`req~robot.world-without-karel~1`
+
+A map may contain no Karel (a world for robots only); the static commands then stop the program with a message that points to the robots.
+Maps with Karel and the goal check keep their meaning; robots are not part of the goal.
+
+Needs: impl
+
+Covers:
+
+* `feat~robots~1`
+
+`req~robot.paint~1`
+
+Each robot is drawn as a triangle in its colour, like Karel, who stays blue.
+
+Needs: impl
+
+Covers:
+
+* `feat~robots~1`
+
+`req~robot.history~1`
+
+Every step records the robots with the map, so the step slider and Replay show them; Run again and an edit remove them, and the program
+creates them again.
+
+Needs: impl
+
+Covers:
+
+* `feat~robots~1`
 
 ### Developer mode
 

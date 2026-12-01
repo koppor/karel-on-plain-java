@@ -51,7 +51,7 @@ import javax.swing.UnsupportedLookAndFeelException;
 
 /// Karel the Robot for PROG1 (THU), plain Java 25 with Swing, no libraries.
 ///
-/// Version 1.4.1 (2026-11-06). Semantic versioning: major = commands change
+/// Version 2.0.0 (2026-12-01). Semantic versioning: major = commands change
 /// incompatibly, minor = new worlds or features, patch = fixes.
 ///
 /// Usage in a compact source file next to the folder `karel`:
@@ -85,11 +85,16 @@ import javax.swing.UnsupportedLookAndFeelException;
 /// prints the result and the final map. `-Dkarel.snapshot=world.png` (with
 /// `-Dkarel.snapshotGoal=true`) saves the start world as an image and exits;
 /// `-Dkarel.snapshotEnd=true` saves the goal state instead.
+///
+/// Since 2.0.0 a program can also create robots as objects, each with its own
+/// position, direction and colour (class `Robot`, e.g.
+/// `Robot robot1 = new Robot(0, 0, Color.RED);`); a world for robots only may
+/// have no Karel in its map.
 public final class Karel {
 
     // [impl->req~dev.version~1]
-    public static final String VERSION = "1.4.1";
-    public static final String RELEASE_DATE = "2026-11-06";
+    public static final String VERSION = "2.0.0";
+    public static final String RELEASE_DATE = "2026-12-01";
 
     /// Thrown when Karel cannot carry out a command.
     // [impl->req~cmd.error-message~1]
@@ -101,9 +106,9 @@ public final class Karel {
         }
     }
 
-    private static final String[] DIRECTIONS = {"east", "north", "west", "south"};
-    private static final int[] DX = {1, 0, -1, 0};
-    private static final int[] DY = {0, -1, 0, 1};
+    static final String[] DIRECTIONS = {"east", "north", "west", "south"};
+    static final int[] DX = {1, 0, -1, 0};
+    static final int[] DY = {0, -1, 0, 1};
 
     // [impl->req~world.task-text~1]
     /// A world: its task text (one or two sentences, shown under the world and
@@ -664,7 +669,7 @@ public final class Karel {
     // ------------------------------------------------------------------ state
 
     /// One world state: blocks, beepers, Karel.
-    private static final class State {
+    static final class State {
         final int width;
         final int height;
         final boolean[][] block;
@@ -717,12 +722,22 @@ public final class Karel {
                     }
                 }
             }
-            if (underKarel > 0) {
+            if (underKarel > 0 && found) {
                 beepers[x][y] = underKarel;
             }
+            // [impl->req~robot.world-without-karel~1]
             if (!found) {
-                throw new KarelException("the map needs exactly one Karel: one of > ^ < v (or E N W S on a beeper)");
+                if (underKarel > 0) {
+                    throw new KarelException("\"karel on\" needs a Karel in the map: one of > ^ < v (or E N W S on a beeper)");
+                }
+                x = -1; // a world for robots only
+                y = -1;
             }
+        }
+
+        /// False for a world with robots only.
+        boolean hasKarel() {
+            return x >= 0;
         }
 
         boolean isFree(int cx, int cy) {
@@ -750,7 +765,7 @@ public final class Karel {
                 }
                 sb.append('\n');
             }
-            if (beepers[x][y] > 1) {
+            if (hasKarel() && beepers[x][y] > 1) {
                 sb.append("karel on ")
                   .append(beepers[x][y])
                   .append('\n');
@@ -759,7 +774,7 @@ public final class Karel {
         }
     }
 
-    private static final Object LOCK = new Object();
+    static final Object LOCK = new Object();
     // [impl->req~dev.headless~1]
     private static final boolean HEADLESS = Boolean.getBoolean("karel.headless");
     private static State state;
@@ -781,8 +796,19 @@ public final class Karel {
     /// True while the program itself moves the step slider (not the user).
     private static boolean sliderUpdate;
 
-    /// Maps of all states of the run, for Replay.
-    private static final List<String> HISTORY = new ArrayList<>();
+    /// All states of the run, for Replay and the step slider.
+    private static final List<Snapshot> HISTORY = new ArrayList<>();
+
+    /// One recorded state: the text map (blocks, beepers, Karel) and the
+    /// robots as `x, y, direction` triples in creation order.
+    // [impl->req~robot.history~1]
+    private record Snapshot(String map, int[] robots) {}
+
+    /// The robots created by the program, in creation order (since 2.0.0).
+    static final List<Robot> ROBOTS = new ArrayList<>();
+
+    /// The robots as shown in the window: `x, y, direction` triples, as in `Snapshot`.
+    private static int[] shownRobots = new int[0];
 
     private static String finalMessage;
     private static Color finalColor;
@@ -892,7 +918,7 @@ public final class Karel {
         if (goal != null && (goal.width != state.width || goal.height != state.height)) {
             throw new KarelException("start and goal maps must have the same size");
         }
-        HISTORY.add(state.toMap());
+        HISTORY.add(snapshot());
         String snapshot = System.getProperty("karel.snapshot");
         if (snapshot != null) {
             if (Boolean.getBoolean("karel.snapshotEnd") && goal != null) {
@@ -931,8 +957,10 @@ public final class Karel {
         synchronized (LOCK) {
             state = new State(restartMap);
             restartMap = null;
+            ROBOTS.clear();
+            shownRobots = new int[0];
             HISTORY.clear();
-            HISTORY.add(state.toMap());
+            HISTORY.add(snapshot());
             last = 0;
             steps = 0;
             error = null;
@@ -948,7 +976,7 @@ public final class Karel {
     // [impl->req~window.run-again~1]
     private static void runAgain() {
         synchronized (LOCK) {
-            restartMap = HISTORY.get(0);
+            restartMap = HISTORY.get(0).map();
         }
         replay.setEnabled(false);
         stepSlider.setEnabled(false);
@@ -998,7 +1026,7 @@ public final class Karel {
     // [impl->req~cmd.move-forward~1]
     public static void moveForward() {
         synchronized (LOCK) {
-            State s = current();
+            State s = karel();
             int nx = s.x + DX[s.dir];
             int ny = s.y + DY[s.dir];
             if (!s.isFree(nx, ny)) {
@@ -1030,7 +1058,7 @@ public final class Karel {
     // [impl->req~cmd.beepers~1]
     public static void pickBeeper() {
         synchronized (LOCK) {
-            State s = current();
+            State s = karel();
             if (s.beepers[s.x][s.y] == 0) {
                 throw new KarelException("Karel cannot pick a beeper: there is none here");
             }
@@ -1042,7 +1070,7 @@ public final class Karel {
     /// Karel drops a beeper on the current cell; a cell can hold any number of beepers.
     public static void dropBeeper() {
         synchronized (LOCK) {
-            State s = current();
+            State s = karel();
             s.beepers[s.x][s.y]++;
         }
         step();
@@ -1054,7 +1082,7 @@ public final class Karel {
     // [impl->req~cond.beepers~1]
     public static boolean onBeeper() {
         synchronized (LOCK) {
-            State s = current();
+            State s = karel();
             return s.beepers[s.x][s.y] > 0;
         }
     }
@@ -1062,7 +1090,7 @@ public final class Karel {
     /// Is there a beeper on the cell in front of Karel?
     public static boolean beeperAhead() {
         synchronized (LOCK) {
-            State s = current();
+            State s = karel();
             int nx = s.x + DX[s.dir];
             int ny = s.y + DY[s.dir];
             return s.isFree(nx, ny) && s.beepers[nx][ny] > 0;
@@ -1092,7 +1120,7 @@ public final class Karel {
     // [impl->req~cond.sonar~1]
     public static int distanceToWall() {
         synchronized (LOCK) {
-            State s = current();
+            State s = karel();
             int n = 0;
             while (s.isFree(s.x + (n + 1) * DX[s.dir], s.y + (n + 1) * DY[s.dir])) {
                 n++;
@@ -1106,7 +1134,7 @@ public final class Karel {
     /// is no beeper between Karel and the wall ahead.
     public static int distanceToBeeper() {
         synchronized (LOCK) {
-            State s = current();
+            State s = karel();
             int n = 1;
             while (s.isFree(s.x + n * DX[s.dir], s.y + n * DY[s.dir])) {
                 if (s.beepers[s.x + n * DX[s.dir]][s.y + n * DY[s.dir]] > 0) {
@@ -1120,16 +1148,92 @@ public final class Karel {
 
     // ------------------------------------------------------------------ internals
 
-    private static State current() {
+    static State current() {
         if (state == null) {
-            throw new KarelException("Call openWorld(World....) first");
+            throw new KarelException("Call openWorld(...) first");
         }
         return state;
     }
 
-    private static void turn(int quarterTurns) {
+    /// The state with Karel; a world for robots only has no Karel to command.
+    // [impl->req~robot.world-without-karel~1]
+    private static State karel() {
+        State s = current();
+        if (!s.hasKarel()) {
+            throw new KarelException("This world has no Karel: give the commands to a robot, e.g. robot1.moveForward()");
+        }
+        return s;
+    }
+
+    /// Adds a robot created by the program and shows it; called by the `Robot` constructor.
+    // [impl->req~robot.create~1]
+    static void addRobot(Robot robot) {
+        int last;
         synchronized (LOCK) {
             State s = current();
+            if (robot.x < 0
+                    || robot.y < 0
+                    || robot.x >= s.width
+                    || robot.y >= s.height) {
+                throw new KarelException("Cannot place "
+                        + robot.name
+                        + " at ("
+                        + robot.x
+                        + ", "
+                        + robot.y
+                        + "): the world has columns 0 to "
+                        + (s.width - 1)
+                        + " and rows 0 to "
+                        + (s.height - 1));
+            }
+            if (!s.isFree(robot.x, robot.y)) {
+                throw new KarelException("Cannot place "
+                        + robot.name
+                        + " at ("
+                        + robot.x
+                        + ", "
+                        + robot.y
+                        + "): wall");
+            }
+            ROBOTS.add(robot);
+            HISTORY.add(snapshot());
+            last = HISTORY.size() - 1;
+        }
+        if (!HEADLESS) {
+            showStep(last, last);
+            pause();
+        }
+    }
+
+    /// Number of robots created so far; the next robot gets this number plus one.
+    static int robotCount() {
+        synchronized (LOCK) {
+            return ROBOTS.size();
+        }
+    }
+
+    /// The current state for the history; call with `LOCK` held.
+    private static Snapshot snapshot() {
+        int[] robots = new int[ROBOTS.size() * 3];
+        for (int i = 0; i < ROBOTS.size(); i++) {
+            Robot r = ROBOTS.get(i);
+            robots[3 * i] = r.x;
+            robots[3 * i + 1] = r.y;
+            robots[3 * i + 2] = r.dir;
+        }
+        shownRobots = robots;
+        return new Snapshot(state.toMap(), robots);
+    }
+
+    /// Shows a recorded state; call with `LOCK` held.
+    private static void restore(Snapshot snapshot) {
+        state = new State(snapshot.map());
+        shownRobots = snapshot.robots();
+    }
+
+    private static void turn(int quarterTurns) {
+        synchronized (LOCK) {
+            State s = karel();
             s.dir = (s.dir + quarterTurns) % 4;
         }
         step();
@@ -1137,16 +1241,16 @@ public final class Karel {
 
     private static boolean isClear(int quarterTurns) {
         synchronized (LOCK) {
-            State s = current();
+            State s = karel();
             int d = (s.dir + quarterTurns) % 4;
             return s.isFree(s.x + DX[d], s.y + DY[d]);
         }
     }
 
-    private static void step() {
+    static void step() {
         int last;
         synchronized (LOCK) {
-            HISTORY.add(state.toMap());
+            HISTORY.add(snapshot());
             last = HISTORY.size() - 1;
         }
         steps++;
@@ -1194,6 +1298,9 @@ public final class Karel {
         System.out.println(worldName + ": " + message);
         if (HEADLESS) {
             System.out.print(state.toMap());
+            synchronized (LOCK) {
+                ROBOTS.forEach(System.out::println);
+            }
         } else {
             finalMessage = message;
             finalColor = color;
@@ -1270,8 +1377,9 @@ public final class Karel {
     // [impl->req~window.edit-restart~1]
     private static void restartFromEdit() {
         synchronized (LOCK) {
+            ROBOTS.clear(); // Run again creates them again
             HISTORY.clear();
-            HISTORY.add(state.toMap());
+            HISTORY.add(snapshot());
         }
         showStep(0, 0);
         replay.setEnabled(false);
@@ -1285,7 +1393,7 @@ public final class Karel {
     // [impl->req~window.step-slider~1]
     private static void selectStep(int index) {
         synchronized (LOCK) {
-            state = new State(HISTORY.get(index));
+            restore(HISTORY.get(index));
         }
         stepLabel.setText(index + " / " + (HISTORY.size() - 1));
         panel.repaint();
@@ -1297,7 +1405,7 @@ public final class Karel {
         int last = HISTORY.size() - 1;
         for (int i = 0; i <= last; i++) {
             synchronized (LOCK) {
-                state = new State(HISTORY.get(i));
+                restore(HISTORY.get(i));
             }
             showStep(i, last);
             updateStatus("Replay: step " + i + " of " + last, Color.BLACK);
@@ -1324,7 +1432,9 @@ public final class Karel {
         if (wrongBeepers > 0) {
             parts.add(wrongBeepers + (wrongBeepers == 1 ? " cell has" : " cells have") + " the wrong number of beepers");
         }
-        if (state.x != goal.x || state.y != goal.y) {
+        if (!goal.hasKarel()) {
+            // nothing to compare for Karel
+        } else if (state.x != goal.x || state.y != goal.y) {
             parts.add("Karel is not at the goal position");
         } else if (state.dir != goal.dir) {
             parts.add("Karel should face " + DIRECTIONS[goal.dir]);
@@ -1509,18 +1619,21 @@ public final class Karel {
         for (int col = 0; col < s.width; col++) {
             for (int row = 0; row < s.height; row++) {
                 if (s.beepers[col][row] > 1) {
-                    boolean underKarel = col == s.x && row == s.y;
+                    boolean underKarel = col == s.x && row == s.y || robotOn(col, row);
                     drawCount(g, s.beepers[col][row], col, row, underKarel,
                             underKarel ? new Color(0x2E7D32) : Color.WHITE);
                 }
             }
         }
-        g.setColor(new Color(0x1565C0));
-        Polygon karel = robot(s.x, s.y, s.dir, 0.38);
-        g.fillPolygon(karel);
-        g.setColor(Color.WHITE);
-        g.setStroke(new BasicStroke(1.5f));
-        g.drawPolygon(karel);
+        if (s.hasKarel()) {
+            paintRobot(g, s.x, s.y, s.dir, new Color(0x1565C0));
+        }
+        // [impl->req~robot.paint~1]
+        for (int i = 0;
+             i < shownRobots.length / 3 && i < ROBOTS.size();
+             i++) {
+            paintRobot(g, shownRobots[3 * i], shownRobots[3 * i + 1], shownRobots[3 * i + 2], ROBOTS.get(i).color);
+        }
         g.setColor(Color.DARK_GRAY);
         g.setStroke(new BasicStroke(3));
         g.drawRect(0, 0, s.width * CELL, s.height * CELL);
@@ -1541,8 +1654,31 @@ public final class Karel {
                     }
                 }
             }
-            g.drawPolygon(robot(goal.x, goal.y, goal.dir, 0.44));
+            if (goal.hasKarel()) {
+                g.drawPolygon(robot(goal.x, goal.y, goal.dir, 0.44));
+            }
         }
+    }
+
+    /// Filled triangle with a white outline; Karel is blue, robots have their own colour.
+    private static void paintRobot(Graphics2D g, int col, int row,
+            int dir, Color color) {
+        Polygon p = robot(col, row, dir, 0.38);
+        g.setColor(color);
+        g.fillPolygon(p);
+        g.setColor(Color.WHITE);
+        g.setStroke(new BasicStroke(1.5f));
+        g.drawPolygon(p);
+    }
+
+    /// Is a shown robot on this cell?
+    private static boolean robotOn(int col, int row) {
+        for (int i = 0; i + 2 < shownRobots.length; i += 3) {
+            if (shownRobots[i] == col && shownRobots[i + 1] == row) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // [impl->req~dev.snapshot~1]

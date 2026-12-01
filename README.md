@@ -128,8 +128,40 @@ void main() {
 
 To draw a world by hand: open any world, tick **Edit** in the window, click the cells, then **Copy map** and paste the text into `openWorld(start, goal)`.
 
-All rows must have the same length, exactly one Karel, and start and goal the same size. `openWorld(start)` with one map only runs
+All rows must have the same length, at most one Karel, and start and goal the same size. `openWorld(start)` with one map only runs
 without a goal check. Share a world with others by sharing the two text blocks.
+
+## Robots as objects
+
+Since Karel 2.0 a program can create robots itself, with `new`. Each robot is an object with its own position, direction and colour;
+the commands and conditions are the same as above, with the robot in front: `robot1.moveForward();`.
+
+```java
+import static karel.Karel.*;
+
+import java.awt.Color;
+import karel.Robot;
+
+void main() {
+    openWorld("""
+            ..........
+            ..........
+            ..........
+            """);
+    Robot robot1 = new Robot(0, 0, Color.RED);
+    Robot robot2 = new Robot(0, 2, Color.BLUE);
+    robot1.moveForward();
+    robot2.moveForward();
+    robot2.moveForward();
+    System.out.println(robot1);
+}
+```
+
+`new Robot(x, y, colour)` puts the robot in column `x` and row `y`, both counted from 0 (row 0 is the top row), facing east.
+Colours: `Color.RED`, `Color.BLUE`, `Color.ORANGE` and the other constants of `Color`, or an own one such as `new Color(255, 136, 0)`.
+`System.out.println(robot1)` prints where the robot stands, for example `robot 1 (red) at (1, 0) facing east`; `getX()` and `getY()`
+return its position. Robots do not block each other. A world for robots only has no Karel in its map, as above; the starter is
+`src/FirstRobots.java`.
 
 ## Typical problems
 

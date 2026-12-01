@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 ## [Unreleased]
 
+## [2.0.0] – 2026-12-01
+
+### Added
+
+- Robots as objects: `new Robot(x, y, colour)` creates a robot in the open world; a program can create several, each with its own position, direction and colour (`java.awt.Color`). A robot has Karel's commands, conditions and sonar as instance methods, for example `robot1.moveForward()`, plus `getX()`, `getY()`, `getColor()` and `toString()`.
+- `src/FirstRobots.java`: a starter with two robots.
+- A map may contain no Karel: a world for robots only.
+
+### Changed
+
+- The step slider and Replay show the robots; Run again and an edit remove them, and the program creates them again.
+- Programs written for 1.x run unchanged.
+
 ## [1.4.1] – 2026-11-06
 
 ### Added
@@ -47,7 +60,8 @@ Initial public release.
 - Requirements in `docs/requirements.md` with OpenFastTrace tags in the code; CI compiles with `-Werror`, runs the starter headless (also under a Turkish locale) and traces the requirements.
 - `make_zip.ps1` builds the project students open, `Karel-v<version>.zip`.
 
-[Unreleased]: https://github.com/koppor/karel-on-plain-java/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/koppor/karel-on-plain-java/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.4.1...v2.0.0
 [1.4.1]: https://github.com/koppor/karel-on-plain-java/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/koppor/karel-on-plain-java/releases/tag/v1.3.1
