@@ -77,7 +77,7 @@ npm ci && npm run lint          # markdownlint and textlint, versions pinned in 
 ./gg.cmd jbang com.github.nbbrd.heylogs:heylogs-cli:0.19.1:bin check CHANGELOG.md
 ```
 
-`package.json` exists only for these checks; the engine has no npm dependency. Dependabot updates the npm packages and the GitHub Actions weekly.
+`package.json` exists only for these checks; the engine has no npm dependency. Dependabot updates the npm packages and the GitHub Actions weekly. `dependabot-automerge.yaml` turns on auto-merge (squash) for its pull requests, so they merge once `build` and `prose` pass; updates of workflow files need the Dependabot secret `AUTOMERGE_TOKEN` (see the workflow). Vale is skipped for Dependabot: its token cannot write review comments.
 
 Visual Studio Code users get both as recommended extensions (`.vscode/extensions.json`).
 
