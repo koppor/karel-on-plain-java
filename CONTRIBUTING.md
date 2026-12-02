@@ -67,7 +67,7 @@ The `prose` job of CI runs four checks on every push, set up after
 
 - [markdownlint](https://github.com/DavidAnson/markdownlint): Markdown structure (`.markdownlint.yaml`: one sentence per line, so MD013 is off; `img`, `br`, `kbd` allowed as inline HTML; tables aligned: pad the cells so the pipes line up; a Markdown table formatter in the editor does it).
 - [typos](https://github.com/crate-ci/typos): misspellings in prose, comments and identifiers (`.typos.toml`: `gg.cmd` and the templates excluded).
-- [Vale](https://vale.sh) with the Microsoft and write-good packages (`.vale.ini`; project words in `.vale/styles/config/vocabularies/Karel/accept.txt`) on the prose files, not on `docs/requirements.md`: errors fail the job, warnings appear as annotations, on pull requests as review comments.
+- [Vale](https://vale.sh) with the Microsoft and write-good packages (`.vale.ini`; project words in `.vale/styles/config/vocabularies/Karel/accept.txt`) on the prose files, not on `docs/requirements.md`: its findings never fail the job, they appear as annotations, on pull requests as review comments.
 - [textlint](https://textlint.org) with `terminology` and `write-good` (`.textlintrc.json`): consistent terms ("repository", "Visual Studio Code"), wordiness.
 - [heylogs](https://github.com/nbbrd/heylogs) checks that `CHANGELOG.md` follows Keep a Changelog (run through JBang).
 

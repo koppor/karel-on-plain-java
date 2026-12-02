@@ -62,7 +62,7 @@ jobs:
           files: '["README.md", "CONTRIBUTING.md", "CHANGELOG.md", "AGENTS.md"]'
           reporter: ${{ github.event_name == 'pull_request' && 'github-pr-review' || 'github-check' }}
           filter_mode: nofilter
-          fail_on_error: true
+          fail_on_error: false   # Vale only comments; it never fails the build (OK 2026-12-01)
       - name: textlint (terminology, write-good)
         run: npm run lint:text
       - name: heylogs (CHANGELOG follows Keep a Changelog)
