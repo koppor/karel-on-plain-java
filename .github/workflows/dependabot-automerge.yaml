@@ -1,9 +1,7 @@
 name: Dependabot auto-merge
 
 # Enables auto-merge (squash) on every Dependabot pull request; GitHub merges it once the required checks of main pass.
-# Updates of .github/workflows (github-actions ecosystem) need a token with the "workflow" permission:
-# store a fine-grained token (contents, pull requests, workflows: read and write) as the Dependabot secret AUTOMERGE_TOKEN.
-# Without it, those pull requests keep waiting for a manual merge; npm updates merge with the default token.
+# Works with the default token, also for updates of workflow files (#12, 2026-12-01).
 
 on: pull_request
 
@@ -20,4 +18,4 @@ jobs:
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
