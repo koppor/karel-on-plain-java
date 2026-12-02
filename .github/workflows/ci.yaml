@@ -22,8 +22,8 @@ jobs:
         run: |
           mkdir -p out
           javac -Xlint:all -Werror -d out src/karel/*.java
-      - name: Formatting of the engine (Netflix jfmt)
-        run: ./jfmt.sh --check
+      - name: Formatting of the engine (Open Java Format)
+        run: ./format.sh --check
       - name: IO.println, not System.out (Java 25)
         run: |
           if grep -rn --include='*.java' --include='*.md' 'System\.out\.' src README.md; then

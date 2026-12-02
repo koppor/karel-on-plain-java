@@ -3,7 +3,6 @@ package karel;
 
 import java.awt.Color;
 import java.util.Locale;
-
 import karel.Karel.KarelException;
 import karel.Karel.State;
 
@@ -53,8 +52,7 @@ public final class Robot {
     /// Creates a robot like `Robot(x, y, color)`, facing `direction`, e.g.
     /// `new Robot(0, 0, Direction.NORTH, Color.RED)`.
     // [impl->req~robot.direction~1]
-    public Robot(int x, int y, Direction direction,
-                 Color color) {
+    public Robot(int x, int y, Direction direction, Color color) {
         if (direction == null) {
             throw new KarelException("A robot needs a direction, e.g. Direction.EAST");
         }
@@ -65,11 +63,7 @@ public final class Robot {
         this.y = y;
         this.dir = direction.ordinal();
         this.color = color;
-        this.name = "robot "
-                    + (Karel.robotCount() + 1)
-                    + " ("
-                    + colourName(color)
-                    + ")";
+        this.name = "robot " + (Karel.robotCount() + 1) + " (" + colourName(color) + ")";
         Karel.addRobot(this);
     }
 
@@ -222,13 +216,7 @@ public final class Robot {
     @Override
     public String toString() {
         synchronized (Karel.LOCK) {
-            return name
-                    + " at ("
-                    + x
-                    + ", "
-                    + y
-                    + ") facing "
-                    + Karel.DIRECTIONS[dir];
+            return name + " at (" + x + ", " + y + ") facing " + Karel.DIRECTIONS[dir];
         }
     }
 

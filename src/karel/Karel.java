@@ -127,8 +127,11 @@ public final class Karel {
 
     static {
         // name, start map, goal map
-        // after Fred Overflow's obtainArtifact: https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L106
-        world("obtainArtifact", "The artifact lies behind the pillar. Fetch it and bring it back to where Karel started.",
+        // after Fred Overflow's obtainArtifact:
+        // https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L106
+        world(
+                "obtainArtifact",
+                "The artifact lies behind the pillar. Fetch it and bring it back to where Karel started.",
                 """
                 ..........
                 ..........
@@ -153,164 +156,161 @@ public final class Karel {
                 ....E.....
                 ..........
                 """);
-        // after Fred Overflow's defuseOneBomb: https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L123
-        world("defuseOneBomb", "A bomb lies at the other wall. Pick it up and carry it back to the start.",
-                """
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                >........*
-                """,
-                """
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                >.........
-                """);
-        // after Fred Overflow's climbTheStairs: https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L178
-        world("climbTheStairs", "Climb the stairs to the top. Karel ends on the top step, facing east.",
-                """
-                ..........
-                ..........
-                ..........
-                ..........
-                .......#..
-                ......##..
-                .....###..
-                ....####..
-                ...#####..
-                >.######..
-                """,
-                """
-                ..........
-                ..........
-                ..........
-                .......>..
-                .......#..
-                ......##..
-                .....###..
-                ....####..
-                ...#####..
-                ..######..
-                """);
-        // after Fred Overflow's fillTheHoles: https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L194
-        world("fillTheHoles", "Drop one beeper into each of the four holes, then walk on.",
-                """
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                .>........
-                ##.#.#.#.#
-                """,
-                """
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                .........>
-                ##*#*#*#*#
-                """);
-        // after Fred Overflow's mowTheLawn: https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L227
-        world("mowTheLawn", "Pick up all 36 beepers, row by row, like mowing a lawn.",
-                """
-                ..........
-                ..........
-                ..******..
-                ..******..
-                ..******..
-                ..******..
-                ..******..
-                .>******..
-                ..........
-                ..........
-                """,
-                """
-                ..........
-                ..........
-                .<........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                """);
-        // after Fred Overflow's defuseTwoBombs: https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L140
-        world("defuseTwoBombs", "Two bombs, one at each wall. Defuse both: call defuseOneBomb twice.",
-                """
-                *.........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                >........*
-                """,
-                """
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ^.........
-                """);
-        // after Fred Overflow's practiceHomeRun: https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L158
-        world("practiceHomeRun", "Pick up the beepers in all four corners and return home.",
-                """
-                *........*
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                E........*
-                """,
-                """
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                ..........
-                >.........
-                """);
-        // after Fred Overflow's saveTheFlower: https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L210
-        world("saveTheFlower", "Carry the flower to the top of the mountain and climb down on the other side.",
+        // after Fred Overflow's defuseOneBomb:
+        // https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L123
+        world("defuseOneBomb", "A bomb lies at the other wall. Pick it up and carry it back to the start.", """
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            >........*
+            """, """
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            >.........
+            """);
+        // after Fred Overflow's climbTheStairs:
+        // https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L178
+        world("climbTheStairs", "Climb the stairs to the top. Karel ends on the top step, facing east.", """
+            ..........
+            ..........
+            ..........
+            ..........
+            .......#..
+            ......##..
+            .....###..
+            ....####..
+            ...#####..
+            >.######..
+            """, """
+            ..........
+            ..........
+            ..........
+            .......>..
+            .......#..
+            ......##..
+            .....###..
+            ....####..
+            ...#####..
+            ..######..
+            """);
+        // after Fred Overflow's fillTheHoles:
+        // https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L194
+        world("fillTheHoles", "Drop one beeper into each of the four holes, then walk on.", """
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            .>........
+            ##.#.#.#.#
+            """, """
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            .........>
+            ##*#*#*#*#
+            """);
+        // after Fred Overflow's mowTheLawn:
+        // https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L227
+        world("mowTheLawn", "Pick up all 36 beepers, row by row, like mowing a lawn.", """
+            ..........
+            ..........
+            ..******..
+            ..******..
+            ..******..
+            ..******..
+            ..******..
+            .>******..
+            ..........
+            ..........
+            """, """
+            ..........
+            ..........
+            .<........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            """);
+        // after Fred Overflow's defuseTwoBombs:
+        // https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L140
+        world("defuseTwoBombs", "Two bombs, one at each wall. Defuse both: call defuseOneBomb twice.", """
+            *.........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            >........*
+            """, """
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ^.........
+            """);
+        // after Fred Overflow's practiceHomeRun:
+        // https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L158
+        world("practiceHomeRun", "Pick up the beepers in all four corners and return home.", """
+            *........*
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            E........*
+            """, """
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            ..........
+            >.........
+            """);
+        // after Fred Overflow's saveTheFlower:
+        // https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L210
+        world(
+                "saveTheFlower",
+                "Carry the flower to the top of the mountain and climb down on the other side.",
                 """
                 ..........
                 ..........
@@ -335,32 +335,31 @@ public final class Karel {
                 ..#######.
                 ..#######>
                 """);
-        // after Fred Overflow's stealOlympicFire: https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L324
-        world("stealOlympicFire", "Climb the stairs, take the fire, and jump down on the far side.",
-                """
-                ..........
-                ..........
-                ..........
-                .......*..
-                .......#..
-                ......##..
-                .....###..
-                ....####..
-                ...#####..
-                >.######..
-                """,
-                """
-                ..........
-                ..........
-                ..........
-                ..........
-                .......#..
-                ......##..
-                .....###..
-                ....####..
-                ...#####..
-                ..######.>
-                """);
+        // after Fred Overflow's stealOlympicFire:
+        // https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L324
+        world("stealOlympicFire", "Climb the stairs, take the fire, and jump down on the far side.", """
+            ..........
+            ..........
+            ..........
+            .......*..
+            .......#..
+            ......##..
+            .....###..
+            ....####..
+            ...#####..
+            >.######..
+            """, """
+            ..........
+            ..........
+            ..........
+            ..........
+            .......#..
+            ......##..
+            .....###..
+            ....####..
+            ...#####..
+            ..######.>
+            """);
         // random worlds: new variant on every run, fixed with -Dkarel.seed=...
         WORLDS.put("hangTheLampions", Karel::lampions);
         WORLDS.put("walkTheLabyrinth", Karel::labyrinth);
@@ -368,7 +367,9 @@ public final class Karel {
         WORLDS.put("carryTheHarvest", Karel::harvest);
         WORLDS.put("copyTheTower", Karel::tower);
         WORLDS.put("fetchTheBeeper", Karel::fetch);
-        world("buildTheStaircase", "Build stacks of 1, 2, 3, ... 9 beepers on the nine cells ahead and stop on the last one.",
+        world(
+                "buildTheStaircase",
+                "Build stacks of 1, 2, 3, ... 9 beepers on the nine cells ahead and stop on the last one.",
                 """
                 ##########
                 >.........
@@ -386,16 +387,17 @@ public final class Karel {
         WORLDS.put("binaryToPile", Karel::binaryToPile);
     }
 
-    private static void world(String name, String text, String start,
-            String goal) {
+    private static void world(String name, String text, String start, String goal) {
         WORLDS.put(name, () -> new WorldMaps(text, start, goal));
     }
 
     // [impl->req~world.random~1]
-    private static final Random RANDOM = Long.getLong("karel.seed") == null ? new Random() : new Random(Long.getLong("karel.seed"));
+    private static final Random RANDOM =
+            Long.getLong("karel.seed") == null ? new Random() : new Random(Long.getLong("karel.seed"));
 
     /// Ten lampions on the floor, ceiling hanging down to a random depth in each column.
-    /// After Fred Overflow's hangTheLampions: https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L372
+    /// After Fred Overflow's hangTheLampions:
+    /// https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L372
     private static WorldMaps lampions() {
         char[][] start = grid(10, 10, '.');
         char[][] goal = grid(10, 10, '.');
@@ -410,12 +412,16 @@ public final class Karel {
         }
         start[9][0] = 'E';
         goal[9][9] = '>';
-        return new WorldMaps("Ten lampions lie on the floor. Hang each one directly under the ceiling; the heights differ on every run.",
-                map(start), map(goal));
+        return new WorldMaps(
+                "Ten lampions lie on the floor. Hang each one directly under the ceiling; the heights differ on every"
+                        + " run.",
+                map(start),
+                map(goal));
     }
 
     /// One winding corridor without crossings or dead ends, beeper at its end.
-    /// After Fred Overflow's walkTheLabyrinth: https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L358
+    /// After Fred Overflow's walkTheLabyrinth:
+    /// https://github.com/fredoverflow/karel/blob/9cb021de0a4d778346b54cdfac68bd46ab4dadde/src/main/kotlin/logic/Problem.kt#L358
     private static WorldMaps labyrinth() {
         List<int[]> path = new ArrayList<>();
         while (path.size() < 30) {
@@ -437,8 +443,10 @@ public final class Karel {
         start[last[1]][last[0]] = '*';
         start[first[1]][first[0]] = ">^<v".charAt(direction(first, path.get(1)));
         goal[last[1]][last[0]] = ">^<v".charAt(direction(path.get(path.size() - 2), last));
-        return new WorldMaps("Follow the corridor to its end and pick up the diamond. The corridor is new on every run.",
-                map(start), map(goal));
+        return new WorldMaps(
+                "Follow the corridor to its end and pick up the diamond. The corridor is new on every run.",
+                map(start),
+                map(goal));
     }
 
     /// A corridor of odd random length; Karel starts at its left end and should
@@ -451,8 +459,10 @@ public final class Karel {
         Arrays.fill(goal[1], '.');
         start[1][0] = '>';
         goal[1][(length - 1) / 2] = 'E';
-        return new WorldMaps("Find the middle of the corridor and drop a beeper there. The length is odd and changes on every run.",
-                map(start), map(goal));
+        return new WorldMaps(
+                "Find the middle of the corridor and drop a beeper there. The length is odd and changes on every run.",
+                map(start),
+                map(goal));
     }
 
     /// A random number of beepers along a row; all of them should end up on the
@@ -475,8 +485,11 @@ public final class Karel {
         }
         start[1][0] = '>';
         goal[1][9] = '>';
-        return new WorldMaps("Collect all beepers on the way to the east wall and drop them there as one stack. Their number changes on every run.",
-                map(start), map(goal) + "karel on " + count + "\n");
+        return new WorldMaps(
+                "Collect all beepers on the way to the east wall and drop them there as one stack. Their number"
+                        + " changes on every run.",
+                map(start),
+                map(goal) + "karel on " + count + "\n");
     }
 
     /// A tower of 2 to 9 beepers under Karel; a tower of the same height should
@@ -491,8 +504,11 @@ public final class Karel {
         goal[1][0] = (char) ('0' + height);
         goal[1][9] = '>';
         String under = "karel on " + height + "\n";
-        return new WorldMaps("Karel stands on a tower of beepers. Build a tower of the same height at the east wall; the first tower stays.",
-                map(start) + under, map(goal) + under);
+        return new WorldMaps(
+                "Karel stands on a tower of beepers. Build a tower of the same height at the east wall; the first"
+                        + " tower stays.",
+                map(start) + under,
+                map(goal) + under);
     }
 
     /// One beeper at a random distance; Karel brings it back to the start (and
@@ -505,8 +521,10 @@ public final class Karel {
         start[1][0] = '>';
         start[1][3 + RANDOM.nextInt(6)] = '*';
         goal[1][0] = 'W';
-        return new WorldMaps("One beeper lies ahead at an unknown distance. Bring it back to the start; Karel ends facing west.",
-                map(start), map(goal));
+        return new WorldMaps(
+                "One beeper lies ahead at an unknown distance. Bring it back to the start; Karel ends facing west.",
+                map(start),
+                map(goal));
     }
 
     /// Three stacks of 1 to 3 beepers at random places; all beepers end as one
@@ -517,8 +535,7 @@ public final class Karel {
         Arrays.fill(start[1], '.');
         Arrays.fill(goal[1], '.');
         int sum = 0;
-        List<Integer> cols = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6,
-                7, 8));
+        List<Integer> cols = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6, 7, 8));
         Collections.shuffle(cols, RANDOM);
         for (int k = 0; k < 3; k++) {
             int n = 1 + RANDOM.nextInt(3);
@@ -527,8 +544,11 @@ public final class Karel {
         }
         start[1][0] = '>';
         goal[1][9] = '>';
-        return new WorldMaps("Three stacks of beepers lie in the corridor. Collect all of them and drop the total as one stack at the east wall.",
-                map(start), map(goal) + "karel on " + sum + "\n");
+        return new WorldMaps(
+                "Three stacks of beepers lie in the corridor. Collect all of them and drop the total as one stack at"
+                        + " the east wall.",
+                map(start),
+                map(goal) + "karel on " + sum + "\n");
     }
 
     /// A square field of random size; Karel puts a beeper on every border cell
@@ -540,22 +560,21 @@ public final class Karel {
         for (int row = 1; row <= size; row++) {
             for (int col = 1; col <= size; col++) {
                 start[row][col] = '.';
-                boolean border = row == 1
-                        || row == size
-                        || col == 1
-                        || col == size;
+                boolean border = row == 1 || row == size || col == 1 || col == size;
                 goal[row][col] = border ? '*' : '.';
             }
         }
         start[size][1] = '>';
         goal[size][1] = 'E';
-        return new WorldMaps("Put a beeper on every border cell of the square field and return to the corner, facing east. The size changes on every run.",
-                map(start), map(goal));
+        return new WorldMaps(
+                "Put a beeper on every border cell of the square field and return to the corner, facing east. The size"
+                        + " changes on every run.",
+                map(start),
+                map(goal));
     }
 
     /// Depth-first search for a path whose cells touch only their predecessor and successor.
-    private static boolean grow(List<int[]> path, boolean[][] used, int length,
-            int[] budget) {
+    private static boolean grow(List<int[]> path, boolean[][] used, int length, int[] budget) {
         if (path.size() >= length) {
             return true;
         }
@@ -568,12 +587,7 @@ public final class Karel {
         for (int d : dirs) {
             int nx = cell[0] + DX[d];
             int ny = cell[1] + DY[d];
-            if (nx < 0
-                    || ny < 0
-                    || nx >= 10
-                    || ny >= 10
-                    || used[nx][ny]
-                    || touchesPath(nx, ny, cell, used)) {
+            if (nx < 0 || ny < 0 || nx >= 10 || ny >= 10 || used[nx][ny] || touchesPath(nx, ny, cell, used)) {
                 continue;
             }
             used[nx][ny] = true;
@@ -587,18 +601,12 @@ public final class Karel {
         return false;
     }
 
-    private static boolean touchesPath(int x, int y, int[] from,
-            boolean[][] used) {
+    private static boolean touchesPath(int x, int y, int[] from, boolean[][] used) {
         for (int d = 0; d < 4; d++) {
             int nx = x + DX[d];
             int ny = y + DY[d];
             boolean isFrom = nx == from[0] && ny == from[1];
-            if (nx >= 0
-                    && ny >= 0
-                    && nx < 10
-                    && ny < 10
-                    && used[nx][ny]
-                    && !isFrom) {
+            if (nx >= 0 && ny >= 0 && nx < 10 && ny < 10 && used[nx][ny] && !isFrom) {
                 return true;
             }
         }
@@ -641,8 +649,12 @@ public final class Karel {
         }
         int changed = Integer.numberOfTrailingZeros(~n); // the lowest 0 of n becomes the 1
         goal[1][8 - changed] = 'W';
-        return new WorldMaps("The row is a binary number: a beeper is a 1, an empty cell a 0, the lowest bit at the east end. Add 1 to the number; Karel ends on the bit it changed last, facing west. The number changes on every run.",
-                map(binaryRow(n)), map(goal));
+        return new WorldMaps(
+                "The row is a binary number: a beeper is a 1, an empty cell a 0, the lowest bit at the east end. Add 1"
+                        + " to the number; Karel ends on the bit it changed last, facing west. The number changes on"
+                        + " every run.",
+                map(binaryRow(n)),
+                map(goal));
     }
 
     /// Task 18: the same row; the goal is a pile of that many beepers on Karel's
@@ -651,8 +663,12 @@ public final class Karel {
         int n = 1 + RANDOM.nextInt(255);
         char[][] goal = binaryRow(n);
         goal[1][9] = 'E';
-        return new WorldMaps("The row is a binary number as in “Add One”. Read it and build a pile with that many beepers on the cell where Karel starts; the bits stay as they are. Karel ends on the pile, facing east. The number changes on every run.",
-                map(binaryRow(n)), map(goal) + "karel on " + n + "\n");
+        return new WorldMaps(
+                "The row is a binary number as in “Add One”. Read it and build a pile with that many beepers on the"
+                        + " cell where Karel starts; the bits stay as they are. Karel ends on the pile, facing east."
+                        + " The number changes on every run.",
+                map(binaryRow(n)),
+                map(goal) + "karel on " + n + "\n");
     }
 
     private static char[][] grid(int width, int height, char fill) {
@@ -701,8 +717,11 @@ public final class Karel {
                 if (last.startsWith("karel on ")) {
                     underKarel = Integer.parseInt(last.substring("karel on ".length()));
                 } else if (m.matches()) {
-                    robots.put(Integer.parseInt(m.group(1)),
-                            new int[] {Integer.parseInt(m.group(2)), Integer.parseInt(m.group(3)), Arrays.asList(DIRECTIONS).indexOf(m.group(4))});
+                    robots.put(Integer.parseInt(m.group(1)), new int[] {
+                        Integer.parseInt(m.group(2)),
+                        Integer.parseInt(m.group(3)),
+                        Arrays.asList(DIRECTIONS).indexOf(m.group(4))
+                    });
                 } else {
                     break;
                 }
@@ -746,7 +765,8 @@ public final class Karel {
             // [impl->req~robot.world-without-karel~1]
             if (!found) {
                 if (underKarel > 0) {
-                    throw new KarelException("\"karel on\" needs a Karel in the map: one of > ^ < v (or E N W S on a beeper)");
+                    throw new KarelException(
+                            "\"karel on\" needs a Karel in the map: one of > ^ < v (or E N W S on a beeper)");
                 }
                 x = -1; // a world for robots only
                 y = -1;
@@ -759,11 +779,7 @@ public final class Karel {
         }
 
         boolean isFree(int cx, int cy) {
-            return cx >= 0
-                    && cy >= 0
-                    && cx < width
-                    && cy < height
-                    && !block[cx][cy];
+            return cx >= 0 && cy >= 0 && cx < width && cy < height && !block[cx][cy];
         }
 
         String toMap() {
@@ -771,11 +787,7 @@ public final class Karel {
             for (int row = 0; row < height; row++) {
                 for (int col = 0; col < width; col++) {
                     int n = beepers[col][row];
-                    char c = block[col][row]
-                            ? '#'
-                            : n == 0
-                                    ? '.'
-                                    : n == 1 ? '*' : (char) ('0' + Math.min(n, 9));
+                    char c = block[col][row] ? '#' : n == 0 ? '.' : n == 1 ? '*' : (char) ('0' + Math.min(n, 9));
                     if (col == x && row == y) {
                         c = (n > 0 ? "ENWS" : ">^<v").charAt(dir);
                     }
@@ -784,9 +796,7 @@ public final class Karel {
                 sb.append('\n');
             }
             if (hasKarel() && beepers[x][y] > 1) {
-                sb.append("karel on ")
-                  .append(beepers[x][y])
-                  .append('\n');
+                sb.append("karel on ").append(beepers[x][y]).append('\n');
             }
             return sb.toString();
         }
@@ -794,7 +804,8 @@ public final class Karel {
 
     /// A robot line of a map, as printed by `Robot.toString`: `robot 1 (red) at
     /// (3, 0) facing east`; the colour is optional.
-    private static final Pattern ROBOT_LINE = Pattern.compile("robot (\\d+)(?: \\([^)]*\\))? at \\((\\d+), (\\d+)\\) facing (east|north|west|south)");
+    private static final Pattern ROBOT_LINE =
+            Pattern.compile("robot (\\d+)(?: \\([^)]*\\))? at \\((\\d+), (\\d+)\\) facing (east|north|west|south)");
 
     static final Object LOCK = new Object();
     // [impl->req~dev.headless~1]
@@ -877,8 +888,7 @@ public final class Karel {
 
         /// Name in camelCase, e.g. `obtainArtifact`: key of the map and window title.
         String camelCase() {
-            String[] words = name()
-                    .toLowerCase(Locale.ROOT)
+            String[] words = name().toLowerCase(Locale.ROOT)
                     .split("_"); // Locale.ROOT: in Turkish, "I".toLowerCase() is a dotless ı
             StringBuilder sb = new StringBuilder(words[0]);
             for (int i = 1; i < words.length; i++) {
@@ -928,10 +938,11 @@ public final class Karel {
         if (state != null) {
             throw new KarelException("openWorld can only be called once per run");
         }
-        programClass = StackWalker.getInstance(Option.RETAIN_CLASS_REFERENCE).walk(frames -> frames.map(StackFrame::getDeclaringClass)
-                .filter(c -> c != Karel.class)
-                .findFirst()
-                .orElse(null));
+        programClass = StackWalker.getInstance(Option.RETAIN_CLASS_REFERENCE)
+                .walk(frames -> frames.map(StackFrame::getDeclaringClass)
+                        .filter(c -> c != Karel.class)
+                        .findFirst()
+                        .orElse(null));
         worldName = name;
         taskText = maps.text();
         IO.println(worldName + ": " + taskText);
@@ -1004,20 +1015,20 @@ public final class Karel {
         stepSlider.setEnabled(false);
         runAgain.setEnabled(false);
         new Thread(() -> {
-            try {
-                invokeMain();
-            } catch (InvocationTargetException e) {
-                if (e.getCause() instanceof RuntimeException cause) {
-                    throw cause;
-                }
-                if (e.getCause() instanceof Error cause) {
-                    throw cause;
-                }
-                throw new IllegalStateException(e.getCause());
-            } catch (ReflectiveOperationException e) {
-                throw new IllegalStateException(e);
-            }
-        })
+                    try {
+                        invokeMain();
+                    } catch (InvocationTargetException e) {
+                        if (e.getCause() instanceof RuntimeException cause) {
+                            throw cause;
+                        }
+                        if (e.getCause() instanceof Error cause) {
+                            throw cause;
+                        }
+                        throw new IllegalStateException(e.getCause());
+                    } catch (ReflectiveOperationException e) {
+                        throw new IllegalStateException(e);
+                    }
+                })
                 .start();
     }
 
@@ -1182,7 +1193,8 @@ public final class Karel {
     private static State karel() {
         State s = current();
         if (!s.hasKarel()) {
-            throw new KarelException("This world has no Karel: give the commands to a robot, e.g. robot1.moveForward()");
+            throw new KarelException(
+                    "This world has no Karel: give the commands to a robot, e.g. robot1.moveForward()");
         }
         return s;
     }
@@ -1193,10 +1205,7 @@ public final class Karel {
         int last;
         synchronized (LOCK) {
             State s = current();
-            if (robot.x < 0
-                    || robot.y < 0
-                    || robot.x >= s.width
-                    || robot.y >= s.height) {
+            if (robot.x < 0 || robot.y < 0 || robot.x >= s.width || robot.y >= s.height) {
                 throw new KarelException("Cannot place "
                         + robot.name
                         + " at ("
@@ -1209,13 +1218,7 @@ public final class Karel {
                         + (s.height - 1));
             }
             if (!s.isFree(robot.x, robot.y)) {
-                throw new KarelException("Cannot place "
-                        + robot.name
-                        + " at ("
-                        + robot.x
-                        + ", "
-                        + robot.y
-                        + "): wall");
+                throw new KarelException("Cannot place " + robot.name + " at (" + robot.x + ", " + robot.y + "): wall");
             }
             ROBOTS.add(robot);
             HISTORY.add(snapshot());
@@ -1361,18 +1364,14 @@ public final class Karel {
             double offY = (panel.getHeight() - worldH * scale) / 2 + 1;
             int col = (int) Math.floor((e.getX() - offX) / scale / CELL);
             int row = (int) Math.floor((e.getY() - offY) / scale / CELL);
-            if (col < 0
-                    || row < 0
-                    || col >= state.width
-                    || row >= state.height) {
+            if (col < 0 || row < 0 || col >= state.width || row >= state.height) {
                 return;
             }
             boolean karelHere = col == state.x && row == state.y;
             boolean right = SwingUtilities.isRightMouseButton(e);
             if (karelHere && (right || e.isShiftDown())) {
                 state.dir = (state.dir + 1) % 4;
-            } else if (e.isShiftDown()
-                    || (right && !state.block[col][row] && state.beepers[col][row] == 0)) {
+            } else if (e.isShiftDown() || (right && !state.block[col][row] && state.beepers[col][row] == 0)) {
                 if (!state.block[col][row]) {
                     state.x = col;
                     state.y = row;
@@ -1452,7 +1451,8 @@ public final class Karel {
         }
         List<String> parts = new ArrayList<>();
         if (wrongBeepers > 0) {
-            parts.add(wrongBeepers + (wrongBeepers == 1 ? " cell has" : " cells have") + " the wrong number of beepers");
+            parts.add(
+                    wrongBeepers + (wrongBeepers == 1 ? " cell has" : " cells have") + " the wrong number of beepers");
         }
         if (!goal.hasKarel()) {
             // nothing to compare for Karel
@@ -1494,14 +1494,14 @@ public final class Karel {
         StringBuilder sb = new StringBuilder(state.toMap());
         for (int i = 0; i + 2 < shownRobots.length; i += 3) {
             sb.append("robot ")
-              .append(i / 3 + 1)
-              .append(" at (")
-              .append(shownRobots[i])
-              .append(", ")
-              .append(shownRobots[i + 1])
-              .append(") facing ")
-              .append(DIRECTIONS[shownRobots[i + 2]])
-              .append('\n');
+                    .append(i / 3 + 1)
+                    .append(" at (")
+                    .append(shownRobots[i])
+                    .append(", ")
+                    .append(shownRobots[i + 1])
+                    .append(") facing ")
+                    .append(DIRECTIONS[shownRobots[i + 2]])
+                    .append('\n');
         }
         return sb.toString();
     }
@@ -1548,7 +1548,9 @@ public final class Karel {
         showGoal.addActionListener(e -> panel.repaint());
         // [impl->req~window.edit~1]
         edit = new JCheckBox("Edit");
-        edit.setToolTipText("Click: empty, beeper, wall; right-click: empty cell: Karel there, beepers: one more, Karel: turn; Shift+click: Karel there");
+        edit.setToolTipText(
+                "Click: empty, beeper, wall; right-click: empty cell: Karel there, beepers: one more, Karel: turn;"
+                        + " Shift+click: Karel there");
         panel.addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
@@ -1564,9 +1566,7 @@ public final class Karel {
             synchronized (LOCK) {
                 text = mapWithRobots();
             }
-            Toolkit.getDefaultToolkit()
-                    .getSystemClipboard()
-                    .setContents(new StringSelection(text), null);
+            Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(text), null);
             updateStatus("Map copied: paste it into openWorld(start, goal)", Color.DARK_GRAY);
         });
         // [impl->req~window.status~1]
@@ -1588,9 +1588,8 @@ public final class Karel {
         JLabel speedCaption = new JLabel("Speed");
         Dimension caption = speedCaption.getPreferredSize();
         stepCaption.setPreferredSize(caption);
-        stepLabel.setPreferredSize(new Dimension(stepLabel.getFontMetrics(stepLabel.getFont())
-                .stringWidth("0000 / 0000"),
-                        caption.height));
+        stepLabel.setPreferredSize(new Dimension(
+                stepLabel.getFontMetrics(stepLabel.getFont()).stringWidth("0000 / 0000"), caption.height));
         JPanel stepRow = new JPanel(new BorderLayout(8, 0));
         stepRow.add(stepCaption, BorderLayout.WEST);
         stepRow.add(stepSlider, BorderLayout.CENTER);
@@ -1684,7 +1683,12 @@ public final class Karel {
             for (int row = 0; row < s.height; row++) {
                 if (s.beepers[col][row] > 1) {
                     boolean underKarel = col == s.x && row == s.y || robotOn(col, row);
-                    drawCount(g, s.beepers[col][row], col, row, underKarel,
+                    drawCount(
+                            g,
+                            s.beepers[col][row],
+                            col,
+                            row,
+                            underKarel,
                             underKarel ? new Color(0x2E7D32) : Color.WHITE);
                 }
             }
@@ -1693,9 +1697,7 @@ public final class Karel {
             paintRobot(g, s.x, s.y, s.dir, new Color(0x1565C0));
         }
         // [impl->req~robot.paint~1]
-        for (int i = 0;
-             i < shownRobots.length / 3 && i < ROBOTS.size();
-             i++) {
+        for (int i = 0; i < shownRobots.length / 3 && i < ROBOTS.size(); i++) {
             paintRobot(g, shownRobots[3 * i], shownRobots[3 * i + 1], shownRobots[3 * i + 2], ROBOTS.get(i).color);
         }
         g.setColor(Color.DARK_GRAY);
@@ -1704,8 +1706,7 @@ public final class Karel {
 
         if (withGoal && goal != null) {
             g.setColor(new Color(0xE65100));
-            g.setStroke(new BasicStroke(2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1,
-                    new float[] {4, 4}, 0));
+            g.setStroke(new BasicStroke(2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1, new float[] {4, 4}, 0));
             for (int col = 0; col < s.width; col++) {
                 for (int row = 0; row < s.height; row++) {
                     if (goal.beepers[col][row] > 0) {
@@ -1713,8 +1714,7 @@ public final class Karel {
                     }
                     if (goal.beepers[col][row] > 1) {
                         boolean underKarel = col == goal.x && row == goal.y;
-                        drawCount(g, goal.beepers[col][row], col, row, underKarel,
-                                new Color(0xE65100));
+                        drawCount(g, goal.beepers[col][row], col, row, underKarel, new Color(0xE65100));
                     }
                 }
             }
@@ -1722,10 +1722,7 @@ public final class Karel {
                 g.drawPolygon(robot(goal.x, goal.y, goal.dir, 0.44));
             }
             for (int[] r : goal.robots.values()) {
-                if (r[0] >= 0
-                        && r[1] >= 0
-                        && r[0] < s.width
-                        && r[1] < s.height) {
+                if (r[0] >= 0 && r[1] >= 0 && r[0] < s.width && r[1] < s.height) {
                     g.drawPolygon(robot(r[0], r[1], r[2], 0.44));
                 }
             }
@@ -1733,8 +1730,7 @@ public final class Karel {
     }
 
     /// Filled triangle with a white outline; Karel is blue, robots have their own colour.
-    private static void paintRobot(Graphics2D g, int col, int row,
-            int dir, Color color) {
+    private static void paintRobot(Graphics2D g, int col, int row, int dir, Color color) {
         Polygon p = robot(col, row, dir, 0.38);
         g.setColor(color);
         g.fillPolygon(p);
@@ -1756,7 +1752,8 @@ public final class Karel {
     // [impl->req~dev.snapshot~1]
     private static void saveSnapshot(String file, boolean withGoal) {
         int scale = 2;
-        BufferedImage image = new BufferedImage((state.width * CELL + 2) * scale, (state.height * CELL + 2) * scale, BufferedImage.TYPE_INT_RGB);
+        BufferedImage image = new BufferedImage(
+                (state.width * CELL + 2) * scale, (state.height * CELL + 2) * scale, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = image.createGraphics();
         g.setColor(Color.WHITE);
         g.fillRect(0, 0, image.getWidth(), image.getHeight());
@@ -1773,8 +1770,7 @@ public final class Karel {
 
     /// Writes `n` into the cell: centred, or small in the top right corner when
     /// Karel stands on it.
-    private static void drawCount(Graphics2D g, int n, int col,
-            int row, boolean corner, Color color) {
+    private static void drawCount(Graphics2D g, int n, int col, int row, boolean corner, Color color) {
         Font old = g.getFont();
         g.setFont(old.deriveFont(Font.BOLD, corner ? CELL * 0.30f : CELL * 0.38f));
         String text = Integer.toString(n);
@@ -1791,24 +1787,20 @@ public final class Karel {
         int c = CELL / 2;
         int r = (int) (CELL * size);
         return new Polygon(
-                new int[] {px + c, px + c + r, px + c,
-                        px + c - r},
-                new int[] {py + c - r, py + c, py + c + r,
-                        py + c},
+                new int[] {px + c, px + c + r, px + c, px + c - r},
+                new int[] {py + c - r, py + c, py + c + r, py + c},
                 4);
     }
 
     /// Triangle pointing in Karel's direction.
-    private static Polygon robot(int col, int row, int dir,
-            double size) {
+    private static Polygon robot(int col, int row, int dir, double size) {
         double cx = col * CELL + CELL / 2.0;
         double cy = row * CELL + CELL / 2.0;
         double r = CELL * size;
         double angle = -dir * Math.PI / 2;
         Polygon p = new Polygon();
         for (double a : new double[] {0, 2.4, -2.4}) {
-            p.addPoint((int) Math.round(cx + r * Math.cos(angle + a)),
-                    (int) Math.round(cy + r * Math.sin(angle + a)));
+            p.addPoint((int) Math.round(cx + r * Math.cos(angle + a)), (int) Math.round(cy + r * Math.sin(angle + a)));
         }
         return p;
     }

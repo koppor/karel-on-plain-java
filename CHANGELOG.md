@@ -20,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 - The step slider and Replay show the robots; Run again and an edit remove them, and the program creates them again.
 - The engine prints with `IO.println` instead of `System.out.println`.
 - Programs written for 1.4 run unchanged.
+- Open Java Format 21.1.2 replaces Netflix jfmt as the formatter of the engine; `./format.sh --check` runs in CI.
 
 ## [1.4.1] – 2026-11-06
 
