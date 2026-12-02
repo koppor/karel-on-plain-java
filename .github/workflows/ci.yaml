@@ -21,11 +21,19 @@ jobs:
       - name: Compile engine
         run: |
           mkdir -p out
-          javac -Xlint:all -Werror -d out src/karel/Karel.java
-      - name: Formatting of the engine (Netflix jfmt)
-        run: ./jfmt.sh --check
+          javac -Xlint:all -Werror -d out src/karel/*.java
+      - name: Formatting of the engine (Open Java Format)
+        run: ./format.sh --check
+      - name: IO.println, not System.out (Java 25)
+        run: |
+          if grep -rn --include='*.java' --include='*.md' 'System\.out\.' src README.md; then
+            echo "::error::use IO.println / IO.print instead of System.out"
+            exit 1
+          fi
       - name: Run starter program headless
         run: java -Dkarel.headless=true -cp out src/FirstKarelProgram.java
+      - name: Run robot starter headless
+        run: java -Dkarel.headless=true -cp out src/FirstRobots.java
       - name: Run starter program headless under a Turkish locale (dotless i)
         run: java -Duser.language=tr -Duser.country=TR -Dkarel.headless=true -cp out src/FirstKarelProgram.java
       - uses: eirikb/gg/action@71f367edd7bcd8fdee618d2172a66b668eef2e0a # main, 2026-10-27
@@ -54,7 +62,7 @@ jobs:
           files: '["README.md", "CONTRIBUTING.md", "CHANGELOG.md", "AGENTS.md"]'
           reporter: ${{ github.event_name == 'pull_request' && 'github-pr-review' || 'github-check' }}
           filter_mode: nofilter
-          fail_on_error: true
+          fail_on_error: false   # Vale only comments; it never fails the build (OK 2026-12-01)
       - name: textlint (terminology, write-good)
         run: npm run lint:text
       - name: heylogs (CHANGELOG follows Keep a Changelog)

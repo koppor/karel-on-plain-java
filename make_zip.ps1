@@ -1,4 +1,4 @@
-# Builds Karel-v<version>.zip: the complete IntelliJ project students open (template in intellij/ + src/karel/Karel.java + src/FirstKarelProgram.java).
+# Builds Karel-v<version>.zip: the complete IntelliJ project students open (template in intellij/ + src/karel/*.java + src/FirstKarelProgram.java + src/FirstRobots.java).
 # No top-level folder in the ZIP, so that "Extract all" yields exactly one folder named like the ZIP (Karel-v1.3.1); IntelliJ shows that
 # folder name as the project name. Usage: .\make_zip.ps1   (or .\make_zip.ps1 -Name KarelExercise01 for the legacy name)
 #requires -Version 7
@@ -19,8 +19,8 @@ foreach ($f in Get-ChildItem -Recurse -File "$k\intellij") {
     New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
     (Get-Content $f.FullName -Raw).Replace("KarelExercise01", $name) | Set-Content -NoNewline -Encoding utf8 $target
 }
-Copy-Item "$k\src\karel\Karel.java" "$stage\src\karel\"
-Copy-Item "$k\src\FirstKarelProgram.java" "$stage\src\"
+Copy-Item "$k\src\karel\*.java" "$stage\src\karel\"
+Copy-Item "$k\src\FirstKarelProgram.java", "$k\src\FirstRobots.java" "$stage\src\"
 Remove-Item "$k\$name-v*.zip" -ErrorAction SilentlyContinue
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::CreateFromDirectory($stage, "$k\$zipName.zip")

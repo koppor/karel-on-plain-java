@@ -5,6 +5,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 ## [Unreleased]
 
+## [1.5.0] – 2026-12-02
+
+### Added
+
+- Robots as objects: `new Robot(x, y, colour)` or `new Robot(x, y, direction, colour)` creates a robot in the open world; a program can create more than one, each with its own position, direction and colour (`java.awt.Color`). A robot has Karel's commands, conditions and sonar as instance methods, for example `robot1.moveForward()`, plus `getX()`, `getY()`, `getDirection()`, `getColor()` and `toString()`.
+- The enum `Direction` with `EAST`, `NORTH`, `WEST`, `SOUTH`.
+- Goal check for robots: a goal map names robots in lines after the map, `robot 1 at (4, 0) facing east`; Show goal draws them, Copy map writes them.
+- `src/FirstRobots.java`: a starter with two robots.
+- A map without Karel is a world for robots.
+
+### Changed
+
+- The step slider and Replay show the robots; Run again and an edit remove them, and the program creates them again.
+- The engine prints with `IO.println` instead of `System.out.println`.
+- Programs written for 1.4 run unchanged.
+- Open Java Format 21.1.2 replaces Netflix jfmt as the formatter of the engine; `./format.sh --check` runs in CI.
+
 ## [1.4.1] – 2026-11-06
 
 ### Added
@@ -47,7 +64,8 @@ Initial public release.
 - Requirements in `docs/requirements.md` with OpenFastTrace tags in the code; CI compiles with `-Werror`, runs the starter headless (also under a Turkish locale) and traces the requirements.
 - `make_zip.ps1` builds the project students open, `Karel-v<version>.zip`.
 
-[Unreleased]: https://github.com/koppor/karel-on-plain-java/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/koppor/karel-on-plain-java/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/koppor/karel-on-plain-java/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/koppor/karel-on-plain-java/releases/tag/v1.3.1
