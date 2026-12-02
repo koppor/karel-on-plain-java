@@ -148,8 +148,8 @@ void main() {
             ..........
             ..........
             """);
-    Robot robot1 = new Robot(0, 0, Color.RED);
-    Robot robot2 = new Robot(0, 2, Color.BLUE);
+    Robot robot1 = new Robot(0, 0, Color.ORANGE);
+    Robot robot2 = new Robot(0, 2, Color.MAGENTA);
     robot1.moveForward();
     robot2.moveForward();
     robot2.moveForward();
@@ -160,7 +160,7 @@ void main() {
 `new Robot(x, y, colour)` puts the robot in column `x` and row `y`, both counted from 0 (row 0 is the top row), facing east;
 `new Robot(x, y, Direction.NORTH, colour)` lets it face north (`Direction.EAST`, `NORTH`, `WEST`, `SOUTH`).
 Colours: `Color.RED`, `Color.BLUE`, `Color.ORANGE` and the other constants of `Color`, or an own one such as `new Color(255, 136, 0)`.
-`IO.println(robot1)` prints where the robot stands, for example `robot 1 (red) at (1, 0) facing east`; `getX()`, `getY()` and
+`IO.println(robot1)` prints where the robot stands, for example `robot 1 (orange) at (1, 0) facing east`; `getX()`, `getY()` and
 `getDirection()` return its position and direction. Robots do not block each other. A world without Karel in its map, as above,
 is a world for robots. The starter is `src/FirstRobots.java`.
 
