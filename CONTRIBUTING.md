@@ -38,7 +38,7 @@ every release is in `CHANGELOG.md`. Rules for agent sessions: `AGENTS.md`.
   `WORLDS.put`; use `RANDOM` (seeded by `-Dkarel.seed`). Add the enum constant in `World`, the task text as first argument of `world(...)` or of the generator's `WorldMaps`, a solution in
   `solutions/`, a `req` if the engine gains behaviour, and the task to `README.md` with its number.
 - Task numbers: one block of ten per part, numbers already handed out never change. Exercise 01 = 1 to 6 (extras unnumbered), methods 10 to 12,
-  advanced 13 to 16, the 20s wait for Karel 2.0.
+  advanced 13 to 16, algorithms 17 and 18, switch 19, arrays 20 to 22; robots as objects (Karel 1.5.0) start at 30.
 - Task text: one or two sentences, imperative, "changes on every run" for random worlds; the slides use the same wording.
 
 ## Images for slides
