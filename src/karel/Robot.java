@@ -31,8 +31,10 @@ import karel.Karel.State;
 /// ```
 ///
 /// Positions are column `x` and row `y` of the map, both counted from 0; row 0
-/// is the top row. Robots do not block each other. A goal map names the robots
-/// by number in lines after the map, e.g. `robot 1 at (3, 0) facing east`.
+/// is the top row. Robots do not block each other. The goal positions of the
+/// robots, robot 1 first, are given to `openWorld(start, goal, robotAt(3, 0,
+/// Direction.EAST), ...)` (since 1.6.0) or named in lines after the goal map,
+/// e.g. `robot 1 at (3, 0) facing east`.
 public final class Robot {
 
     int x;

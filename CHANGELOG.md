@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 ## [Unreleased]
 
+## [1.6.0] – 2026-12-08
+
+### Added
+
+- Goal positions of robots as values instead of text lines: `openWorld(start, goal, robotAt(9, 0, Direction.EAST), robotAt(9, 2, Direction.EAST))`; the first `robotAt` is the goal of robot 1, the second of robot 2, in the order the program creates the robots. The record `RobotGoal` holds such a goal.
+- Test programs in `test/`, run headless by `test/run.sh` in CI.
+
+### Changed
+
+- Lines `robot 1 at (4, 0) facing east` after the goal map still work; a goal map with such lines together with `robotAt` values is an error.
+
 ## [1.5.0] – 2026-12-02
 
 ### Added
@@ -64,7 +75,8 @@ Initial public release.
 - Requirements in `docs/requirements.md` with OpenFastTrace tags in the code; CI compiles with `-Werror`, runs the starter headless (also under a Turkish locale) and traces the requirements.
 - `make_zip.ps1` builds the project students open, `Karel-v<version>.zip`.
 
-[Unreleased]: https://github.com/koppor/karel-on-plain-java/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/koppor/karel-on-plain-java/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/koppor/karel-on-plain-java/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.3.1...v1.4.0

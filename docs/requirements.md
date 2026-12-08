@@ -343,6 +343,19 @@ Covers:
 
 * `feat~robots~1`
 
+`req~robot.goal-typed~1`
+
+`openWorld(start, goal, robotAt(x, y, direction), ...)` gives the goal positions of the robots as values of the record `RobotGoal`
+instead of lines: the i-th value is the goal of robot i, the same as the line `robot i at (x, y) facing d` after the goal map.
+A goal map that already names robots in such lines together with `robotAt` values, a robot goal without a direction or with a
+negative coordinate, and robot goals without a goal map stop the program with a message.
+
+Needs: impl
+
+Covers:
+
+* `feat~robots~1`
+
 `req~robot.world-without-karel~1`
 
 A map may contain no Karel (a world for robots only); the static commands then stop the program with a message that points to the robots.

@@ -55,7 +55,7 @@ import javax.swing.UnsupportedLookAndFeelException;
 
 /// Karel the Robot for PROG1 (THU), plain Java 25 with Swing, no libraries.
 ///
-/// Version 1.5.0 (2026-12-02). Semantic versioning: major = commands change
+/// Version 1.6.0 (2026-12-08). Semantic versioning: major = commands change
 /// incompatibly, minor = new worlds or features, patch = fixes.
 ///
 /// Usage in a compact source file next to the folder `karel`:
@@ -93,13 +93,22 @@ import javax.swing.UnsupportedLookAndFeelException;
 /// Since 1.5.0 a program can also create robots as objects, each with its own
 /// position, direction and colour (class `Robot`, e.g.
 /// `Robot robot1 = new Robot(0, 0, Color.RED);`); a world for robots only may
-/// have no Karel in its map. A goal map can name robots in extra lines after
-/// the map, e.g. `robot 1 at (3, 0) facing east`.
+/// have no Karel in its map. The goal positions of the robots are given to
+/// `openWorld` (since 1.6.0), robot 1 first:
+///
+/// ```java
+/// openWorld(start, goal,
+///         robotAt(9, 0, Direction.EAST),   // robot 1
+///         robotAt(9, 2, Direction.EAST));  // robot 2
+/// ```
+///
+/// A goal map can name them in extra lines after the map instead, e.g.
+/// `robot 1 at (3, 0) facing east`.
 public final class Karel {
 
     // [impl->req~dev.version~1]
-    public static final String VERSION = "1.5.0";
-    public static final String RELEASE_DATE = "2026-12-02";
+    public static final String VERSION = "1.6.0";
+    public static final String RELEASE_DATE = "2026-12-08";
 
     /// Thrown when Karel cannot carry out a command.
     // [impl->req~cmd.error-message~1]
@@ -922,6 +931,69 @@ public final class Karel {
     // [impl->req~world.own~1]
     public static void openWorld(String start, String goal) {
         open("own world", new WorldMaps("Own world: reach the goal shown by Show goal", start, goal));
+    }
+
+    /// Opens an own world like `openWorld(start, goal)` and names the goal
+    /// positions of the robots (since 1.6.0): the first value is the goal of
+    /// robot 1, the second of robot 2, and so on, numbered in the order the
+    /// program creates the robots. A robot without a goal may end anywhere.
+    ///
+    /// ```java
+    /// openWorld(start, goal,
+    ///         robotAt(9, 0, Direction.EAST),   // robot 1
+    ///         robotAt(9, 2, Direction.EAST),   // robot 2
+    ///         robotAt(9, 1, Direction.EAST));  // robot 3
+    /// ```
+    ///
+    /// Same as the lines `robot 1 at (9, 0) facing east` and so on after the
+    /// goal map; a goal map that already has such lines is an error.
+    // [impl->req~robot.goal-typed~1]
+    public static void openWorld(String start, String goal, RobotGoal... robots) {
+        open(
+                "own world",
+                new WorldMaps("Own world: reach the goal shown by Show goal", start, withRobots(goal, robots)));
+    }
+
+    /// The goal position of a robot for `openWorld(start, goal, robots...)`,
+    /// e.g. `robotAt(9, 0, Direction.EAST)`: column 9, row 0, facing east.
+    // [impl->req~robot.goal-typed~1]
+    public static RobotGoal robotAt(int x, int y, Direction direction) {
+        return new RobotGoal(x, y, direction);
+    }
+
+    /// The goal map with a line `robot n at (x, y) facing d` per robot goal,
+    /// robot 1 first; the goal map itself must not name robots.
+    // [impl->req~robot.goal-typed~1]
+    private static String withRobots(String goal, RobotGoal[] robots) {
+        if (robots == null || robots.length == 0) {
+            return goal;
+        }
+        if (goal == null) {
+            throw new KarelException("robot goals need a goal map: openWorld(start, goal, robotAt(...))");
+        }
+        if (goal.lines()
+                .map(String::strip)
+                .anyMatch(line -> ROBOT_LINE.matcher(line).matches())) {
+            throw new KarelException("the goal map already names robots in \"robot n at ...\" lines;"
+                    + " give the robot goals either as lines or as robotAt(...), not both");
+        }
+        StringBuilder sb = new StringBuilder(goal.stripTrailing()).append('\n');
+        for (int i = 0; i < robots.length; i++) {
+            RobotGoal r = robots[i];
+            if (r == null) {
+                throw new KarelException("robot goal " + (i + 1) + " is null; use robotAt(x, y, direction)");
+            }
+            sb.append("robot ")
+                    .append(i + 1)
+                    .append(" at (")
+                    .append(r.x())
+                    .append(", ")
+                    .append(r.y())
+                    .append(") facing ")
+                    .append(r.direction().name().toLowerCase(Locale.ROOT))
+                    .append('\n');
+        }
+        return sb.toString();
     }
 
     /// Opens an own world without a goal: the program just runs, the end state is shown.
