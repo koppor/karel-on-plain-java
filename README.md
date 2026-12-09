@@ -135,9 +135,11 @@ without a goal check. Share a world with others by sharing the two text blocks.
 
 Since Karel 1.5.0 a program can create robots itself, with `new`. Each robot is an object with its own position, direction and colour;
 the commands and conditions are the same as above, with the robot in front: `robot1.moveForward();`.
+A robot program imports only `openWorld` (and `robotAt` for goals) instead of `karel.Karel.*`, so that a bare `moveForward();`
+without a robot is an error in the IDE.
 
 ```java
-import static karel.Karel.*;
+import static karel.Karel.openWorld;
 
 import java.awt.Color;
 import karel.Robot;

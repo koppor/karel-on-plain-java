@@ -1,4 +1,4 @@
-import static karel.Karel.*;
+import static karel.Karel.openWorld;
 
 import java.awt.Color;
 import karel.Direction;
