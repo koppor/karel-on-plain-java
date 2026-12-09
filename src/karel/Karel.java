@@ -711,9 +711,11 @@ public final class Karel {
         int y;
         int dir;
 
-        /// Robots named in the map (goal maps): number from 1 to `x, y, direction`.
+        /// Goal positions of the robots (goal maps): robot number from 1 to its
+        /// goal. Filled from the lines `robot n at (x, y) facing d` of the map or,
+        /// since 1.6.0, from the `RobotGoal` values given to `openWorld`.
         // [impl->req~robot.goal~1]
-        final Map<Integer, int[]> robots = new TreeMap<>();
+        final Map<Integer, RobotGoal> robots = new TreeMap<>();
 
         // [impl->req~world.text-map~1]
         State(String map) {
@@ -726,11 +728,12 @@ public final class Karel {
                 if (last.startsWith("karel on ")) {
                     underKarel = Integer.parseInt(last.substring("karel on ".length()));
                 } else if (m.matches()) {
-                    robots.put(Integer.parseInt(m.group(1)), new int[] {
-                        Integer.parseInt(m.group(2)),
-                        Integer.parseInt(m.group(3)),
-                        Arrays.asList(DIRECTIONS).indexOf(m.group(4))
-                    });
+                    robots.put(
+                            Integer.parseInt(m.group(1)),
+                            new RobotGoal(
+                                    Integer.parseInt(m.group(2)),
+                                    Integer.parseInt(m.group(3)),
+                                    Direction.values()[Arrays.asList(DIRECTIONS).indexOf(m.group(4))]));
                 } else {
                     break;
                 }
@@ -949,9 +952,7 @@ public final class Karel {
     /// goal map; a goal map that already has such lines is an error.
     // [impl->req~robot.goal-typed~1]
     public static void openWorld(String start, String goal, RobotGoal... robots) {
-        open(
-                "own world",
-                new WorldMaps("Own world: reach the goal shown by Show goal", start, withRobots(goal, robots)));
+        open("own world", new WorldMaps("Own world: reach the goal shown by Show goal", start, goal), robots);
     }
 
     /// The goal position of a robot for `openWorld(start, goal, robots...)`,
@@ -961,39 +962,26 @@ public final class Karel {
         return new RobotGoal(x, y, direction);
     }
 
-    /// The goal map with a line `robot n at (x, y) facing d` per robot goal,
-    /// robot 1 first; the goal map itself must not name robots.
+    /// Puts the robot goals given to `openWorld` into the goal state, robot 1
+    /// first; the goal map itself must not name robots.
     // [impl->req~robot.goal-typed~1]
-    private static String withRobots(String goal, RobotGoal[] robots) {
+    private static void addRobotGoals(RobotGoal[] robots) {
         if (robots == null || robots.length == 0) {
-            return goal;
+            return;
         }
         if (goal == null) {
             throw new KarelException("robot goals need a goal map: openWorld(start, goal, robotAt(...))");
         }
-        if (goal.lines()
-                .map(String::strip)
-                .anyMatch(line -> ROBOT_LINE.matcher(line).matches())) {
+        if (!goal.robots.isEmpty()) {
             throw new KarelException("the goal map already names robots in \"robot n at ...\" lines;"
                     + " give the robot goals either as lines or as robotAt(...), not both");
         }
-        StringBuilder sb = new StringBuilder(goal.stripTrailing()).append('\n');
         for (int i = 0; i < robots.length; i++) {
-            RobotGoal r = robots[i];
-            if (r == null) {
+            if (robots[i] == null) {
                 throw new KarelException("robot goal " + (i + 1) + " is null; use robotAt(x, y, direction)");
             }
-            sb.append("robot ")
-                    .append(i + 1)
-                    .append(" at (")
-                    .append(r.x())
-                    .append(", ")
-                    .append(r.y())
-                    .append(") facing ")
-                    .append(r.direction().name().toLowerCase(Locale.ROOT))
-                    .append('\n');
+            goal.robots.put(i + 1, robots[i]);
         }
-        return sb.toString();
     }
 
     /// Opens an own world without a goal: the program just runs, the end state is shown.
@@ -1001,8 +989,12 @@ public final class Karel {
         open("own world", new WorldMaps("Own world without goal", start, null));
     }
 
-    // [impl->req~world.open-once~1]
     private static void open(String name, WorldMaps maps) {
+        open(name, maps, new RobotGoal[0]);
+    }
+
+    // [impl->req~world.open-once~1]
+    private static void open(String name, WorldMaps maps, RobotGoal[] robots) {
         if (restartMap != null) {
             restart();
             return;
@@ -1023,6 +1015,7 @@ public final class Karel {
         if (goal != null && (goal.width != state.width || goal.height != state.height)) {
             throw new KarelException("start and goal maps must have the same size");
         }
+        addRobotGoals(robots);
         HISTORY.add(snapshot());
         String snapshot = System.getProperty("karel.snapshot");
         if (snapshot != null) {
@@ -1542,18 +1535,18 @@ public final class Karel {
     // [impl->req~robot.goal~1]
     private static List<String> robotDifferences() {
         List<String> parts = new ArrayList<>();
-        for (Entry<Integer, int[]> e : goal.robots.entrySet()) {
+        for (Entry<Integer, RobotGoal> e : goal.robots.entrySet()) {
             int n = e.getKey();
-            int[] want = e.getValue();
+            RobotGoal want = e.getValue();
             if (n > ROBOTS.size()) {
                 parts.add("robot " + n + " was not created");
                 continue;
             }
             Robot r = ROBOTS.get(n - 1);
-            if (r.x != want[0] || r.y != want[1]) {
+            if (r.x != want.x() || r.y != want.y()) {
                 parts.add(r.name + " is not at the goal position");
-            } else if (r.dir != want[2]) {
-                parts.add(r.name + " should face " + DIRECTIONS[want[2]]);
+            } else if (r.dir != want.direction().ordinal()) {
+                parts.add(r.name + " should face " + DIRECTIONS[want.direction().ordinal()]);
             }
         }
         return parts;
@@ -1793,9 +1786,9 @@ public final class Karel {
             if (goal.hasKarel()) {
                 g.drawPolygon(robot(goal.x, goal.y, goal.dir, 0.44));
             }
-            for (int[] r : goal.robots.values()) {
-                if (r[0] >= 0 && r[1] >= 0 && r[0] < s.width && r[1] < s.height) {
-                    g.drawPolygon(robot(r[0], r[1], r[2], 0.44));
+            for (RobotGoal r : goal.robots.values()) {
+                if (r.x() < s.width && r.y() < s.height) {
+                    g.drawPolygon(robot(r.x(), r.y(), r.direction().ordinal(), 0.44));
                 }
             }
         }
