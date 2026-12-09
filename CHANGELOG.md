@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 ## [Unreleased]
 
+## [1.6.1] – 2026-12-09
+
 ### Changed
 
 - `src/FirstRobots.java` and the robot examples in the README and in `Robot` import `openWorld` explicitly instead of `karel.Karel.*`: in a robot program a bare `moveForward();` without a robot is then an error in the IDE.
@@ -80,7 +82,8 @@ Initial public release.
 - Requirements in `docs/requirements.md` with OpenFastTrace tags in the code; CI compiles with `-Werror`, runs the starter headless (also under a Turkish locale) and traces the requirements.
 - `make_zip.ps1` builds the project students open, `Karel-v<version>.zip`.
 
-[Unreleased]: https://github.com/koppor/karel-on-plain-java/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/koppor/karel-on-plain-java/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/koppor/karel-on-plain-java/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/koppor/karel-on-plain-java/compare/v1.4.0...v1.4.1
