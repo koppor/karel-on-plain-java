@@ -76,8 +76,9 @@ import javax.swing.UnsupportedLookAndFeelException;
 /// Overflow has no affiliation with this project. His conditions for reuse
 /// (https://github.com/fredoverflow/karel/issues/4#issuecomment-1110291077):
 /// keep his software free, credit Pattis as the inventor, do not publish
-/// solutions to the majority of the puzzles. Worlds are text maps: `.` empty,
-/// `*` one beeper, `2`–`9` that many beepers, `#` wall block, `> ^ < v` Karel
+/// solutions to the majority of the puzzles. Worlds are text maps: `.` or `0`
+/// empty, `*` or `1` one beeper, `2`–`9` that many beepers (`0` and `1` since
+/// 1.6.0), `#` wall block, `> ^ < v` Karel
 /// facing east/north/west/south, `E N W S` Karel on a beeper. An optional last
 /// line `karel on n` puts n beepers under Karel (n > 1).
 ///
@@ -717,7 +718,7 @@ public final class Karel {
         // [impl->req~robot.goal~1]
         final Map<Integer, RobotGoal> robots = new TreeMap<>();
 
-        // [impl->req~world.text-map~1]
+        // [impl->req~world.text-map~2]
         State(String map) {
             String[] rows = map.strip().split("\\R");
             int underKarel = 0;
@@ -759,7 +760,7 @@ public final class Karel {
                     block[col][row] = c == '#';
                     if (c == '*' || "ENWS".indexOf(c) >= 0) {
                         beepers[col][row] = 1;
-                    } else if (c >= '1' && c <= '9') {
+                    } else if (c >= '0' && c <= '9') { // `0` empty and `1` one beeper, like `.` and `*`
                         beepers[col][row] = c - '0';
                     }
                     int d = Math.max(">^<v".indexOf(c), "ENWS".indexOf(c));
@@ -929,8 +930,9 @@ public final class Karel {
     ///         """);
     /// ```
     ///
-    /// Same characters as the built-in worlds: `.` empty, `*` beeper, `2`-`9`
-    /// that many, `#` wall, `> ^ < v` Karel, `E N W S` Karel on a beeper.
+    /// Same characters as the built-in worlds: `.` or `0` empty, `*` or `1` one
+    /// beeper, `2`-`9` that many, `#` wall, `> ^ < v` Karel, `E N W S` Karel on a
+    /// beeper.
     // [impl->req~world.own~1]
     public static void openWorld(String start, String goal) {
         open("own world", new WorldMaps("Own world: reach the goal shown by Show goal", start, goal));

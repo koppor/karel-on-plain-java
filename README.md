@@ -107,7 +107,7 @@ every run; your program must work for all.
 ## Own worlds
 
 You can draw your own world in the program, as two text blocks: the start and the goal. Same characters as above:
-`.` empty, `*` one beeper, `2` to `9` that many, `#` wall, `>` `^` `<` `v` Karel facing east, north, west, south, `E` `N` `W` `S` Karel on a beeper.
+`.` or `0` empty, `*` or `1` one beeper, `2` to `9` that many, `#` wall, `>` `^` `<` `v` Karel facing east, north, west, south, `E` `N` `W` `S` Karel on a beeper.
 
 ```java
 import static karel.Karel.*;

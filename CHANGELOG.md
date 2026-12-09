@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 - Goal positions of robots as values instead of text lines: `openWorld(start, goal, robotAt(9, 0, Direction.EAST), robotAt(9, 2, Direction.EAST))`; the first `robotAt` is the goal of robot 1, the second of robot 2, in the order the program creates the robots. The record `RobotGoal` holds such a goal.
 - Test programs in `test/`, run headless by `test/run.sh` in CI.
+- Map digits `0` (empty, like `.`) and `1` (one beeper, like `*`), so a map can count beepers with digits only.
 
 ### Changed
 

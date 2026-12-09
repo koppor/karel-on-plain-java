@@ -20,5 +20,6 @@ expect() {
 expect RobotGoalsReached.java "own world: Goal reached in 6 steps"
 expect RobotGoalsNotReached.java "Goal not reached: robot 2 (blue) is not at the goal position, robot 3 was not created"
 expect RobotGoalsLines.java "own world: Goal reached in 3 steps"
+expect MapDigits.java "own world: Goal reached in 4 steps"
 expect RobotGoalsConflict.java "KarelException: the goal map already names robots in \"robot n at ...\" lines"
 exit $failed

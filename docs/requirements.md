@@ -47,9 +47,9 @@ Needs: req
 
 ### Worlds
 
-`req~world.text-map~1`
+`req~world.text-map~2`
 
-A world is defined by two text maps (start and goal): `.` empty, `*` one beeper, `2`–`9` that many beepers, `#` wall block,
+A world is defined by two text maps (start and goal): `.` or `0` empty, `*` or `1` one beeper, `2`–`9` that many beepers, `#` wall block,
 `> ^ < v` Karel facing east/north/west/south, `E N W S` Karel on a beeper; an optional last line `karel on n` puts n beepers under Karel.
 The same format is used to record every step of a run.
 

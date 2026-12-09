@@ -33,7 +33,7 @@ every release is in `CHANGELOG.md`. Rules for agent sessions: `AGENTS.md`.
 
 ## Worlds
 
-- Text map: `.` empty, `*` one beeper, `2`–`9` that many beepers, `#` wall block, `> ^ < v` Karel facing east/north/west/south,
+- Text map: `.` or `0` empty, `*` or `1` one beeper, `2`–`9` that many beepers, `#` wall block, `> ^ < v` Karel facing east/north/west/south,
   `E N W S` Karel on a beeper; optional last line `karel on n` = n beepers under Karel. The run history and the goal check use the same text
   format, so every state must be expressible in it: at most 9 beepers on a cell other than Karel's.
 - Data: `record WorldMaps(String text, String start, String goal)` (task text, start, goal); `WORLDS` maps a camelCase name to a `Supplier<WorldMaps>` (supplier, because a random world generates itself anew on every run). Students' own worlds go through `openWorld(start, goal)` and never touch the registry.
