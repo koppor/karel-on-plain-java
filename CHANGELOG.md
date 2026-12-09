@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 ## [Unreleased]
 
+### Changed
+
+- `src/FirstRobots.java` and the robot examples in the README and in `Robot` import `openWorld` explicitly instead of `karel.Karel.*`: in a robot program a bare `moveForward();` without a robot is then an error in the IDE.
+
 ## [1.6.0] – 2026-12-09
 
 ### Added

@@ -11,7 +11,7 @@ import karel.Karel.State;
 /// colour and understands the same commands and conditions as Karel.
 ///
 /// ```java
-/// import static karel.Karel.*;
+/// import static karel.Karel.openWorld;
 ///
 /// import java.awt.Color;
 /// import karel.Robot;
