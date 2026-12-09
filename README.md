@@ -107,7 +107,7 @@ every run; your program must work for all.
 ## Own worlds
 
 You can draw your own world in the program, as two text blocks: the start and the goal. Same characters as above:
-`.` empty, `*` one beeper, `2` to `9` that many, `#` wall, `>` `^` `<` `v` Karel facing east, north, west, south, `E` `N` `W` `S` Karel on a beeper.
+`.` or `0` empty, `*` or `1` one beeper, `2` to `9` that many, `#` wall, `>` `^` `<` `v` Karel facing east, north, west, south, `E` `N` `W` `S` Karel on a beeper.
 
 ```java
 import static karel.Karel.*;
@@ -164,8 +164,19 @@ Colours: `Color.RED`, `Color.BLUE`, `Color.ORANGE` and the other constants of `C
 `getDirection()` return its position and direction. Robots do not block each other. A world without Karel in its map, as above,
 is a world for robots. The starter is `src/FirstRobots.java`.
 
-A goal map names the robots by number, in the order the program creates them, in lines after the map. A robot without a line may end
-anywhere. **Copy map** in the window writes these lines, too.
+The goal positions of the robots follow the goal map in `openWorld`, one `robotAt(x, y, direction)` per robot, in the order the
+program creates them: the first is the goal of robot 1, the second the goal of robot 2. A robot without a goal may end anywhere.
+`Direction` needs `import karel.Direction;`.
+
+```java
+openWorld(start, goal,
+        robotAt(9, 0, Direction.EAST),   // robot 1
+        robotAt(9, 2, Direction.EAST),   // robot 2
+        robotAt(9, 1, Direction.EAST));  // robot 3
+```
+
+A goal map can also name the robots by number in lines after the map; **Copy map** in the window writes these lines, too.
+Use either the lines or `robotAt`, not both.
 
 ```java
 openWorld("""

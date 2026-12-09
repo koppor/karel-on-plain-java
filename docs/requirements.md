@@ -47,9 +47,9 @@ Needs: req
 
 ### Worlds
 
-`req~world.text-map~1`
+`req~world.text-map~2`
 
-A world is defined by two text maps (start and goal): `.` empty, `*` one beeper, `2`–`9` that many beepers, `#` wall block,
+A world is defined by two text maps (start and goal): `.` or `0` empty, `*` or `1` one beeper, `2`–`9` that many beepers, `#` wall block,
 `> ^ < v` Karel facing east/north/west/south, `E N W S` Karel on a beeper; an optional last line `karel on n` puts n beepers under Karel.
 The same format is used to record every step of a run.
 
@@ -336,6 +336,19 @@ Covers:
 A goal map can name robots in lines after the map, `robot n at (x, y) facing d` (as printed by `toString`, the colour in brackets is
 optional); robot n is the n-th robot the program creates. The goal is reached only if every named robot exists and stands there,
 facing that way; robots without a line may end anywhere. Show goal draws the named robots, Copy map writes a line per shown robot.
+
+Needs: impl
+
+Covers:
+
+* `feat~robots~1`
+
+`req~robot.goal-typed~1`
+
+`openWorld(start, goal, robotAt(x, y, direction), ...)` gives the goal positions of the robots as values of the record `RobotGoal`
+instead of lines: the i-th value is the goal of robot i, the same as the line `robot i at (x, y) facing d` after the goal map.
+A goal map that already names robots in such lines together with `robotAt` values, a robot goal without a direction or with a
+negative coordinate, and robot goals without a goal map stop the program with a message.
 
 Needs: impl
 

@@ -36,6 +36,10 @@ jobs:
         run: java -Dkarel.headless=true -cp out src/FirstRobots.java
       - name: Run starter program headless under a Turkish locale (dotless i)
         run: java -Duser.language=tr -Duser.country=TR -Dkarel.headless=true -cp out src/FirstKarelProgram.java
+      - name: Test programs (test/run.sh)
+        run: ./test/run.sh out
+      - name: Test programs under a Turkish locale
+        run: JAVA_OPTS="-Duser.language=tr -Duser.country=TR" ./test/run.sh out
       - uses: eirikb/gg/action@71f367edd7bcd8fdee618d2172a66b668eef2e0a # main, 2026-10-27
       - name: Requirements tracing (OpenFastTrace)
         run: gg.cmd gh/itsallcode/openfasttrace trace docs src
