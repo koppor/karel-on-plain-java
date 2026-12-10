@@ -14,13 +14,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 ### Changed
 
 - **Copy map** copies a complete call `openWorld(start, goal, karelAt(...), robotAt(...))` for the shown world instead of one text map: the goal map shows only walls and beepers, Karel's and the robots' positions follow as `karelAt` and `robotAt`.
-- The README shows goals only as `karelAt` and `robotAt`; goal maps with a Karel character, `karel on n` or `robot n at ...` lines still work.
+- `README.md` shows goals only as `karelAt` and `robotAt`; goal maps with a Karel character, `karel on n` or `robot n at ...` lines still work.
 
 ## [1.6.1] – 2026-12-09
 
 ### Changed
 
-- `src/FirstRobots.java` and the robot examples in the README and in `Robot` import `openWorld` explicitly instead of `karel.Karel.*`: in a robot program a bare `moveForward();` without a robot is then an error in the IDE.
+- `src/FirstRobots.java` and the robot examples in `README.md` and in `Robot` import `openWorld` explicitly instead of `karel.Karel.*`: in a robot program a bare `moveForward();` without a robot is then an error in the IDE.
 
 ## [1.6.0] – 2026-12-09
 
