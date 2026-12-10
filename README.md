@@ -108,28 +108,8 @@ every run; your program must work for all.
 
 You can draw your own world in the program, as two text blocks: the start and the goal. Same characters as above:
 `.` or `0` empty, `*` or `1` one beeper, `2` to `9` that many, `#` wall, `>` `^` `<` `v` Karel facing east, north, west, south, `E` `N` `W` `S` Karel on a beeper.
-
-```java
-import static karel.Karel.*;
-
-void main() {
-    openWorld("""
-            ......
-            >..*..
-            """, """
-            ......
-            ...E..
-            """);
-    moveForward();
-    moveForward();
-    moveForward();
-}
-```
-
-To draw a world by hand: open any world, tick **Edit** in the window, click the cells, then **Copy map** and paste the text into `openWorld(start, goal)`.
-
-Karel's goal can also be a value instead of a character in the goal map (since 1.7.0): `karelAt(x, y, direction)` after the
-goal map. The goal map then shows only walls and beepers; a digit on Karel's cell counts the beepers under Karel.
+The goal map shows only walls and beepers; where Karel ends is a value after it (since 1.7.0): `karelAt(x, y, direction)`, column `x`
+and row `y` counted from 0 (row 0 is the top row). A digit on Karel's goal cell counts the beepers under Karel.
 
 ```java
 import static karel.Karel.*;
@@ -145,6 +125,8 @@ void main() {
     // ...
 }
 ```
+
+To draw a world by hand: open any world, tick **Edit** in the window, click the cells, then **Copy map** and paste the text into `openWorld(start, goal)`.
 
 All rows must have the same length, at most one Karel, and start and goal the same size. `openWorld(start)` with one map runs
 without a goal check. Share a world with others by sharing the two text blocks.
@@ -193,21 +175,6 @@ openWorld(start, goal,
         robotAt(9, 0, Direction.EAST),   // robot 1
         robotAt(9, 2, Direction.EAST),   // robot 2
         robotAt(9, 1, Direction.EAST));  // robot 3
-```
-
-A goal map can also name the robots by number in lines after the map; **Copy map** in the window writes these lines, too.
-Use either the lines or `robotAt`, not both.
-
-```java
-openWorld("""
-        .....
-        .....
-        """, """
-        .....
-        .....
-        robot 1 at (4, 0) facing east
-        robot 2 at (0, 1) facing west
-        """);
 ```
 
 ## Typical problems
