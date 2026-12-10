@@ -10,6 +10,7 @@ Rules for agent sessions in this folder. Everything technical is in `CONTRIBUTIN
 - A version that was handed out is never changed; bump `VERSION`/`RELEASE_DATE` and write `CHANGELOG.md` instead.
 - Task numbers already handed out never change (`CONTRIBUTING.md`, Worlds). New tasks get the next block of ten.
 - Task texts in `TEXTS` and on the slides must stay identical; `README.md` lists them for students.
+- `README.md` always shows the newest interfaces, e.g. goals as typed values (`karelAt`, `robotAt`) instead of a Karel character, `karel on n` or `robot n at …` lines in the goal map; older forms still work but get no example (OK 2026-12-10).
 - Plans and ideas (Karel 2.0, next year) go to the local `PLAN.md` (git-ignored), not into code comments or the README.
 - Doc comments are Markdown doc comments: `///` lines (JEP 467, Java 23+), never `/** ... */`; code in backticks, examples as fenced ```java blocks. Applies to the engine and to the sample solutions (pre- and postconditions as `/// Precondition:` / `/// Postcondition:`).
 - String case conversion and formatting always with `Locale.ROOT`; test headless with `-Duser.language=tr -Duser.country=TR` as well.
