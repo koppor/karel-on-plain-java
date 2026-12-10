@@ -25,4 +25,5 @@ expect RobotGoalsConflict.java "KarelException: the goal map already names robot
 expect KarelGoalTyped.java "own world: Goal reached in 11 steps"
 expect KarelGoalConflict.java "KarelException: the goal map already has a Karel"
 expect KarelGoalWrongDirection.java "Goal not reached: Karel should face west"
+expect CopyMapCall.java "own world: Goal reached in 2 steps"
 exit $failed

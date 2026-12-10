@@ -69,7 +69,7 @@ Errors stop the program with a message in the Run window, for example "Karel can
 - **Show goal**: the goal as an orange outline.
 - Status line: "Goal reached in n steps", or what is still wrong, or the error.
 - **Replay** plays the run again; **Close** ends the program.
-- **Edit** box: a click on a cell cycles it through empty, beeper and wall; a right click turns Karel on its cell, adds a beeper to a cell with beepers (up to 9), moves Karel to an empty cell and removes a wall; Shift+click puts Karel on any free cell, also on beepers. An edit makes the shown world the new start; **Run again** runs your program there. **Copy map** copies the shown world as a text map for `openWorld(start, goal)`.
+- **Edit** box: a click on a cell cycles it through empty, beeper and wall; a right click turns Karel on its cell, adds a beeper to a cell with beepers (up to 9), moves Karel to an empty cell and removes a wall; Shift+click puts Karel on any free cell, also on beepers. An edit makes the shown world the new start; **Run again** runs your program there. **Copy map** copies a complete `openWorld(start, goal, karelAt(...))` for the shown world, see Own worlds.
 
 ## Worlds and tasks
 
@@ -126,7 +126,9 @@ void main() {
 }
 ```
 
-To draw a world by hand: open any world, tick **Edit** in the window, click the cells, then **Copy map** and paste the text into `openWorld(start, goal)`.
+To draw a world by hand: open any world, tick **Edit** in the window, click the cells, then **Copy map**. It copies a complete call for the shown world:
+the start map with Karel, the goal map with only walls and beepers, `karelAt(...)` for Karel and one `robotAt(...)` per robot.
+Paste it into `main` and change the start or the goal.
 
 All rows must have the same length, at most one Karel, and start and goal the same size. `openWorld(start)` with one map runs
 without a goal check. Share a world with others by sharing the two text blocks.

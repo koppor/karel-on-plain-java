@@ -9,7 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 ### Added
 
-- Karel's goal position as a value: `openWorld(start, goal, karelAt(0, 0, Direction.WEST))`; the goal map then shows only walls and beepers, and a digit on Karel's goal cell counts the beepers under Karel, without a line `karel on n`. The record `KarelGoal` holds such a goal.
+- Karel's goal position as a value: `openWorld(start, goal, karelAt(0, 0, Direction.WEST))`; the goal map then shows only walls and beepers, and a digit on Karel's goal cell counts the beepers under Karel, without a line `karel on n`. The record `KarelGoal` holds such a goal. Robots get their goals after Karel's: `openWorld(start, goal, karelAt(...), robotAt(...))`.
+
+### Changed
+
+- **Copy map** copies a complete call `openWorld(start, goal, karelAt(...), robotAt(...))` for the shown world instead of one text map: the goal map shows only walls and beepers, Karel's and the robots' positions follow as `karelAt` and `robotAt`.
+- The README shows goals only as `karelAt` and `robotAt`; goal maps with a Karel character, `karel on n` or `robot n at ...` lines still work.
 
 ## [1.6.1] – 2026-12-09
 
