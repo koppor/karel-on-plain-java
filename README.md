@@ -128,6 +128,24 @@ void main() {
 
 To draw a world by hand: open any world, tick **Edit** in the window, click the cells, then **Copy map** and paste the text into `openWorld(start, goal)`.
 
+Karel's goal can also be a value instead of a character in the goal map (since 1.7.0): `karelAt(x, y, direction)` after the
+goal map. The goal map then shows only walls and beepers; a digit on Karel's cell counts the beepers under Karel.
+
+```java
+import static karel.Karel.*;
+
+import karel.Direction;
+
+void main() {
+    openWorld("""
+            >....
+            """, """
+            54321
+            """, karelAt(0, 0, Direction.WEST));
+    // ...
+}
+```
+
 All rows must have the same length, at most one Karel, and start and goal the same size. `openWorld(start)` with one map runs
 without a goal check. Share a world with others by sharing the two text blocks.
 

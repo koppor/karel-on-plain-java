@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 ## [Unreleased]
 
+## [1.7.0] – 2026-12-10
+
+### Added
+
+- Karel's goal position as a value: `openWorld(start, goal, karelAt(0, 0, Direction.WEST))`; the goal map then shows only walls and beepers, and a digit on Karel's goal cell counts the beepers under Karel, without a line `karel on n`. The record `KarelGoal` holds such a goal.
+
 ## [1.6.1] – 2026-12-09
 
 ### Changed
@@ -82,7 +88,8 @@ Initial public release.
 - Requirements in `docs/requirements.md` with OpenFastTrace tags in the code; CI compiles with `-Werror`, runs the starter headless (also under a Turkish locale) and traces the requirements.
 - `make_zip.ps1` builds the project students open, `Karel-v<version>.zip`.
 
-[Unreleased]: https://github.com/koppor/karel-on-plain-java/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/koppor/karel-on-plain-java/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/koppor/karel-on-plain-java/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/koppor/karel-on-plain-java/compare/v1.4.1...v1.5.0

@@ -55,7 +55,7 @@ import javax.swing.UnsupportedLookAndFeelException;
 
 /// Karel the Robot for PROG1 (THU), plain Java 25 with Swing, no libraries.
 ///
-/// Version 1.6.1 (2026-12-09). Semantic versioning: major = commands change
+/// Version 1.7.0 (2026-12-10). Semantic versioning: major = commands change
 /// incompatibly, minor = new worlds or features, patch = fixes.
 ///
 /// Usage in a compact source file next to the folder `karel`:
@@ -108,8 +108,8 @@ import javax.swing.UnsupportedLookAndFeelException;
 public final class Karel {
 
     // [impl->req~dev.version~1]
-    public static final String VERSION = "1.6.1";
-    public static final String RELEASE_DATE = "2026-12-09";
+    public static final String VERSION = "1.7.0";
+    public static final String RELEASE_DATE = "2026-12-10";
 
     /// Thrown when Karel cannot carry out a command.
     // [impl->req~cmd.error-message~1]
@@ -964,6 +964,60 @@ public final class Karel {
         return new RobotGoal(x, y, direction);
     }
 
+    /// Opens an own world like `openWorld(start, goal)` and names the goal
+    /// position of Karel as a value (since 1.7.0) instead of a Karel character in
+    /// the goal map. The goal map then shows only walls and beepers; a digit on
+    /// Karel's goal cell is the number of beepers under Karel, so no line
+    /// `karel on n` is needed:
+    ///
+    /// ```java
+    /// openWorld("""
+    ///         >....
+    ///         """, """
+    ///         54321
+    ///         """, karelAt(0, 0, Direction.WEST));
+    /// ```
+    ///
+    /// A goal map that already has a Karel (`> ^ < v`, `E N W S`) is an error.
+    // [impl->req~karel.goal-typed~1]
+    public static void openWorld(String start, String goal, KarelGoal karel) {
+        if (karel == null) {
+            throw new KarelException("Karel's goal is null; use karelAt(x, y, direction)");
+        }
+        open(
+                "own world",
+                new WorldMaps("Own world: reach the goal shown by Show goal", start, goal),
+                new RobotGoal[0],
+                karel);
+    }
+
+    /// The goal position of Karel for `openWorld(start, goal, karel)`, e.g.
+    /// `karelAt(0, 0, Direction.WEST)`: column 0, row 0, facing west.
+    // [impl->req~karel.goal-typed~1]
+    public static KarelGoal karelAt(int x, int y, Direction direction) {
+        return new KarelGoal(x, y, direction);
+    }
+
+    /// Puts Karel's goal given to `openWorld` into the goal state; the goal map
+    /// itself must not have a Karel.
+    // [impl->req~karel.goal-typed~1]
+    private static void addKarelGoal(KarelGoal karel) {
+        if (karel == null) {
+            return;
+        }
+        if (goal.hasKarel()) {
+            throw new KarelException("the goal map already has a Karel;"
+                    + " give Karel's goal either in the map or as karelAt(...), not both");
+        }
+        if (!goal.isFree(karel.x(), karel.y())) {
+            throw new KarelException(
+                    "Karel's goal (" + karel.x() + ", " + karel.y() + ") is outside the map or on a wall");
+        }
+        goal.x = karel.x();
+        goal.y = karel.y();
+        goal.dir = karel.direction().ordinal();
+    }
+
     /// Puts the robot goals given to `openWorld` into the goal state, robot 1
     /// first; the goal map itself must not name robots.
     // [impl->req~robot.goal-typed~1]
@@ -995,8 +1049,12 @@ public final class Karel {
         open(name, maps, new RobotGoal[0]);
     }
 
-    // [impl->req~world.open-once~1]
     private static void open(String name, WorldMaps maps, RobotGoal[] robots) {
+        open(name, maps, robots, null);
+    }
+
+    // [impl->req~world.open-once~1]
+    private static void open(String name, WorldMaps maps, RobotGoal[] robots, KarelGoal karel) {
         if (restartMap != null) {
             restart();
             return;
@@ -1018,6 +1076,7 @@ public final class Karel {
             throw new KarelException("start and goal maps must have the same size");
         }
         addRobotGoals(robots);
+        addKarelGoal(karel);
         HISTORY.add(snapshot());
         String snapshot = System.getProperty("karel.snapshot");
         if (snapshot != null) {

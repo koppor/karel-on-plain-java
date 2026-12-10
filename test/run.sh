@@ -22,4 +22,7 @@ expect RobotGoalsNotReached.java "Goal not reached: robot 2 (blue) is not at the
 expect RobotGoalsLines.java "own world: Goal reached in 3 steps"
 expect MapDigits.java "own world: Goal reached in 4 steps"
 expect RobotGoalsConflict.java "KarelException: the goal map already names robots in \"robot n at ...\" lines"
+expect KarelGoalTyped.java "own world: Goal reached in 11 steps"
+expect KarelGoalConflict.java "KarelException: the goal map already has a Karel"
+expect KarelGoalWrongDirection.java "Goal not reached: Karel should face west"
 exit $failed

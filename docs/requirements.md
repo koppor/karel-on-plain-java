@@ -356,6 +356,19 @@ Covers:
 
 * `feat~robots~1`
 
+`req~karel.goal-typed~1`
+
+`openWorld(start, goal, karelAt(x, y, direction))` gives Karel's goal position as a value of the record `KarelGoal` instead of a
+Karel character in the goal map; the goal map then shows only walls and beepers, and a digit on Karel's goal cell is the number of
+beepers under Karel, so no line `karel on n` is needed. A goal map that has a Karel together with `karelAt`, a goal outside the map
+or on a wall, a negative coordinate and a missing direction stop the program with a message.
+
+Needs: impl
+
+Covers:
+
+* `feat~worlds~1`
+
 `req~robot.world-without-karel~1`
 
 A map may contain no Karel (a world for robots only); the static commands then stop the program with a message that points to the robots.
