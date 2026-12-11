@@ -65,7 +65,7 @@ jobs:
           # prose only: docs/requirements.md is a specification full of ids (req~…~1, impl)
           files: '["README.md", "CONTRIBUTING.md", "CHANGELOG.md", "AGENTS.md"]'
           reporter: ${{ github.event_name == 'pull_request' && 'github-pr-review' || 'github-check' }}
-          filter_mode: nofilter
+          filter_mode: added     # comment on lines the pull request changes, not on the rest of the file
           fail_on_error: false   # Vale only comments; it never fails the build (OK 2026-12-01)
       - name: textlint (terminology, write-good)
         run: npm run lint:text
