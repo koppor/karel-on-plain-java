@@ -69,7 +69,7 @@ Errors stop the program with a message in the Run window, for example "Karel can
 - **Show goal**: the goal as an orange outline.
 - Status line: "Goal reached in n steps", or what is still wrong, or the error.
 - **Replay** plays the run again; **Close** ends the program.
-- **Edit** box: a click on a cell cycles it through empty, beeper and wall; a right click turns Karel on its cell, adds a beeper to a cell with beepers (up to 9), moves Karel to an empty cell and removes a wall; Shift+click puts Karel on any free cell, also on beepers. An edit makes the shown world the new start; **Run again** runs your program there. **Copy map** copies the shown world as a text map for `openWorld(start, goal)`.
+- **Edit** box: a click on a cell cycles it through empty, beeper and wall; a right click turns Karel on its cell, adds a beeper to a cell with beepers (up to 9), moves Karel to an empty cell and removes a wall; Shift+click puts Karel on any free cell, also on beepers. An edit makes the shown world the new start; **Run again** runs your program there. **Copy map** copies a complete `openWorld(start, goal, karelAt(...))` for the shown world, see Own worlds.
 
 ## Worlds and tasks
 
@@ -108,25 +108,27 @@ every run; your program must work for all.
 
 You can draw your own world in the program, as two text blocks: the start and the goal. Same characters as above:
 `.` or `0` empty, `*` or `1` one beeper, `2` to `9` that many, `#` wall, `>` `^` `<` `v` Karel facing east, north, west, south, `E` `N` `W` `S` Karel on a beeper.
+The goal map shows only walls and beepers; where Karel ends is a value after it (since 1.7.0): `karelAt(x, y, direction)`, column `x`
+and row `y` counted from 0 (row 0 is the top row). A digit on Karel's goal cell counts the beepers under Karel.
 
 ```java
 import static karel.Karel.*;
 
+import karel.Direction;
+
 void main() {
     openWorld("""
-            ......
-            >..*..
+            >....
             """, """
-            ......
-            ...E..
-            """);
-    moveForward();
-    moveForward();
-    moveForward();
+            54321
+            """, karelAt(0, 0, Direction.WEST));
+    // ...
 }
 ```
 
-To draw a world by hand: open any world, tick **Edit** in the window, click the cells, then **Copy map** and paste the text into `openWorld(start, goal)`.
+To draw a world by hand: open any world, tick **Edit** in the window, click the cells, then **Copy map**. It copies a complete call for the shown world:
+the start map with Karel, the goal map with only walls and beepers, `karelAt(...)` for Karel and one `robotAt(...)` per robot.
+Paste it into `main` and change the start or the goal.
 
 All rows must have the same length, at most one Karel, and start and goal the same size. `openWorld(start)` with one map runs
 without a goal check. Share a world with others by sharing the two text blocks.
@@ -175,21 +177,6 @@ openWorld(start, goal,
         robotAt(9, 0, Direction.EAST),   // robot 1
         robotAt(9, 2, Direction.EAST),   // robot 2
         robotAt(9, 1, Direction.EAST));  // robot 3
-```
-
-A goal map can also name the robots by number in lines after the map; **Copy map** in the window writes these lines, too.
-Use either the lines or `robotAt`, not both.
-
-```java
-openWorld("""
-        .....
-        .....
-        """, """
-        .....
-        .....
-        robot 1 at (4, 0) facing east
-        robot 2 at (0, 1) facing west
-        """);
 ```
 
 ## Typical problems

@@ -55,7 +55,7 @@ import javax.swing.UnsupportedLookAndFeelException;
 
 /// Karel the Robot for PROG1 (THU), plain Java 25 with Swing, no libraries.
 ///
-/// Version 1.6.1 (2026-12-09). Semantic versioning: major = commands change
+/// Version 1.7.0 (2026-12-11). Semantic versioning: major = commands change
 /// incompatibly, minor = new worlds or features, patch = fixes.
 ///
 /// Usage in a compact source file next to the folder `karel`:
@@ -108,8 +108,8 @@ import javax.swing.UnsupportedLookAndFeelException;
 public final class Karel {
 
     // [impl->req~dev.version~1]
-    public static final String VERSION = "1.6.1";
-    public static final String RELEASE_DATE = "2026-12-09";
+    public static final String VERSION = "1.7.0";
+    public static final String RELEASE_DATE = "2026-12-11";
 
     /// Thrown when Karel cannot carry out a command.
     // [impl->req~cmd.error-message~1]
@@ -715,7 +715,7 @@ public final class Karel {
         /// Goal positions of the robots (goal maps): robot number from 1 to its
         /// goal. Filled from the lines `robot n at (x, y) facing d` of the map or,
         /// since 1.6.0, from the `RobotGoal` values given to `openWorld`.
-        // [impl->req~robot.goal~1]
+        // [impl->req~robot.goal~2]
         final Map<Integer, RobotGoal> robots = new TreeMap<>();
 
         // [impl->req~world.text-map~2]
@@ -964,6 +964,58 @@ public final class Karel {
         return new RobotGoal(x, y, direction);
     }
 
+    /// Opens an own world like `openWorld(start, goal)` and names the goal
+    /// position of Karel as a value (since 1.7.0) instead of a Karel character in
+    /// the goal map. The goal map then shows only walls and beepers; a digit on
+    /// Karel's goal cell is the number of beepers under Karel, so no line
+    /// `karel on n` is needed:
+    ///
+    /// ```java
+    /// openWorld("""
+    ///         >....
+    ///         """, """
+    ///         54321
+    ///         """, karelAt(0, 0, Direction.WEST));
+    /// ```
+    ///
+    /// A goal map that already has a Karel (`> ^ < v`, `E N W S`) is an error.
+    /// Robots created by the program get their goals after Karel's, as in
+    /// `openWorld(start, goal, robots...)`.
+    // [impl->req~karel.goal-typed~1]
+    public static void openWorld(String start, String goal, KarelGoal karel, RobotGoal... robots) {
+        if (karel == null) {
+            throw new KarelException("Karel's goal is null; use karelAt(x, y, direction)");
+        }
+        open("own world", new WorldMaps("Own world: reach the goal shown by Show goal", start, goal), robots, karel);
+    }
+
+    /// The goal position of Karel for `openWorld(start, goal, karel)`, e.g.
+    /// `karelAt(0, 0, Direction.WEST)`: column 0, row 0, facing west.
+    // [impl->req~karel.goal-typed~1]
+    public static KarelGoal karelAt(int x, int y, Direction direction) {
+        return new KarelGoal(x, y, direction);
+    }
+
+    /// Puts Karel's goal given to `openWorld` into the goal state; the goal map
+    /// itself must not have a Karel.
+    // [impl->req~karel.goal-typed~1]
+    private static void addKarelGoal(KarelGoal karel) {
+        if (karel == null) {
+            return;
+        }
+        if (goal.hasKarel()) {
+            throw new KarelException("the goal map already has a Karel;"
+                    + " give Karel's goal either in the map or as karelAt(...), not both");
+        }
+        if (!goal.isFree(karel.x(), karel.y())) {
+            throw new KarelException(
+                    "Karel's goal (" + karel.x() + ", " + karel.y() + ") is outside the map or on a wall");
+        }
+        goal.x = karel.x();
+        goal.y = karel.y();
+        goal.dir = karel.direction().ordinal();
+    }
+
     /// Puts the robot goals given to `openWorld` into the goal state, robot 1
     /// first; the goal map itself must not name robots.
     // [impl->req~robot.goal-typed~1]
@@ -995,8 +1047,12 @@ public final class Karel {
         open(name, maps, new RobotGoal[0]);
     }
 
-    // [impl->req~world.open-once~1]
     private static void open(String name, WorldMaps maps, RobotGoal[] robots) {
+        open(name, maps, robots, null);
+    }
+
+    // [impl->req~world.open-once~1]
+    private static void open(String name, WorldMaps maps, RobotGoal[] robots, KarelGoal karel) {
         if (restartMap != null) {
             restart();
             return;
@@ -1018,6 +1074,7 @@ public final class Karel {
             throw new KarelException("start and goal maps must have the same size");
         }
         addRobotGoals(robots);
+        addKarelGoal(karel);
         HISTORY.add(snapshot());
         String snapshot = System.getProperty("karel.snapshot");
         if (snapshot != null) {
@@ -1421,7 +1478,7 @@ public final class Karel {
     /// click turns Karel on its cell, adds a beeper to a cell with beepers, up
     /// to `MAX_EDIT_STACK`, moves Karel to an empty cell in the same direction,
     /// and removes a wall. Shift+click puts Karel on any free cell, also on beepers.
-    // [impl->req~window.edit~1]
+    // [impl->req~window.edit~2]
     private static void editCell(MouseEvent e) {
         synchronized (LOCK) {
             double worldW = state.width * CELL + 2;
@@ -1534,7 +1591,7 @@ public final class Karel {
 
     /// Robots of the goal map that are missing, elsewhere or facing another way;
     /// robots without a goal line may end anywhere. Call with `LOCK` held.
-    // [impl->req~robot.goal~1]
+    // [impl->req~robot.goal~2]
     private static List<String> robotDifferences() {
         List<String> parts = new ArrayList<>();
         for (Entry<Integer, RobotGoal> e : goal.robots.entrySet()) {
@@ -1554,21 +1611,54 @@ public final class Karel {
         return parts;
     }
 
-    /// The shown world as text: the map and, since 1.5.0, a line per robot, so
-    /// that a copied map can serve as a goal with robots.
-    // [impl->req~robot.goal~1]
-    private static String mapWithRobots() {
-        StringBuilder sb = new StringBuilder(state.toMap());
+    /// The shown world as a complete call `openWorld(start, goal, ...)` (since
+    /// 1.7.0): the start map with Karel and without robots, the goal map with only
+    /// walls and beepers, then `karelAt` for Karel and `robotAt` per shown robot.
+    /// Call with `LOCK` held.
+    // [impl->req~window.copy-map~1]
+    private static String openWorldCall() {
+        String indent = "        ";
+        StringBuilder sb = new StringBuilder("openWorld(\"\"\"\n");
+        appendBlock(sb, state.toMap(), indent);
+        sb.append(indent).append("\"\"\", \"\"\"\n");
+        appendBlock(sb, beepersOnly(state), indent);
+        sb.append(indent).append("\"\"\"");
+        if (state.hasKarel()) {
+            sb.append(", karelAt(")
+                    .append(goalArgs(state.x, state.y, state.dir))
+                    .append(')');
+        }
         for (int i = 0; i + 2 < shownRobots.length; i += 3) {
-            sb.append("robot ")
-                    .append(i / 3 + 1)
-                    .append(" at (")
-                    .append(shownRobots[i])
-                    .append(", ")
-                    .append(shownRobots[i + 1])
-                    .append(") facing ")
-                    .append(DIRECTIONS[shownRobots[i + 2]])
-                    .append('\n');
+            sb.append(",\n")
+                    .append(indent)
+                    .append("robotAt(")
+                    .append(goalArgs(shownRobots[i], shownRobots[i + 1], shownRobots[i + 2]))
+                    .append(')');
+        }
+        return sb.append(");\n").toString();
+    }
+
+    private static void appendBlock(StringBuilder sb, String map, String indent) {
+        for (String line : map.strip().split("\\R")) {
+            sb.append(indent).append(line).append('\n');
+        }
+    }
+
+    /// `x, y, Direction.D` for `karelAt` and `robotAt`.
+    private static String goalArgs(int x, int y, int dir) {
+        return x + ", " + y + ", Direction." + DIRECTIONS[dir].toUpperCase(Locale.ROOT);
+    }
+
+    /// The map of a state with only walls and beepers: a digit counts the beepers
+    /// of a cell, also under Karel.
+    private static String beepersOnly(State s) {
+        StringBuilder sb = new StringBuilder();
+        for (int row = 0; row < s.height; row++) {
+            for (int col = 0; col < s.width; col++) {
+                int n = s.beepers[col][row];
+                sb.append(s.block[col][row] ? '#' : n == 0 ? '.' : (char) ('0' + Math.min(n, 9)));
+            }
+            sb.append('\n');
         }
         return sb.toString();
     }
@@ -1613,7 +1703,7 @@ public final class Karel {
         showGoal = new JCheckBox("Show goal");
         showGoal.setEnabled(goal != null);
         showGoal.addActionListener(e -> panel.repaint());
-        // [impl->req~window.edit~1]
+        // [impl->req~window.edit~2]
         edit = new JCheckBox("Edit");
         edit.setToolTipText(
                 "Click: empty, beeper, wall; right-click: empty cell: Karel there, beepers: one more, Karel: turn;"
@@ -1627,14 +1717,15 @@ public final class Karel {
             }
         });
         JButton copyMap = new JButton("Copy map");
-        copyMap.setToolTipText("Copies the shown world as a text map for openWorld(start, goal)");
+        copyMap.setToolTipText(
+                "Copies openWorld(start, goal, ...) for the shown world: start and goal maps, karelAt, robotAt");
         copyMap.addActionListener(e -> {
             String text;
             synchronized (LOCK) {
-                text = mapWithRobots();
+                text = openWorldCall();
             }
             Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(text), null);
-            updateStatus("Map copied: paste it into openWorld(start, goal)", Color.DARK_GRAY);
+            updateStatus("openWorld(...) copied: paste it into main and change the start or the goal", Color.DARK_GRAY);
         });
         // [impl->req~window.status~1]
         status = new JLabel(" ");

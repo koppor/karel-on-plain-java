@@ -255,10 +255,22 @@ Covers:
 
 * `feat~window~1`
 
-`req~window.edit~1`
+`req~window.edit~2`
 
-With the Edit box ticked, a click on a cell cycles it through empty, beeper and wall, a right click turns Karel on its cell, adds a beeper to a cell with beepers (up to 9), moves Karel to an empty cell in the same direction and removes a wall, and Shift+click puts Karel on any free cell;
-Copy map puts the shown world on the clipboard as a text map, ready for `openWorld(start, goal)`.
+With the Edit box ticked, a click on a cell cycles it through empty, beeper and wall, a right click turns Karel on its cell, adds a beeper to a cell with beepers (up to 9), moves Karel to an empty cell in the same direction and removes a wall, and Shift+click puts Karel on any free cell.
+
+Needs: impl
+
+Covers:
+
+* `feat~window~1`
+
+`req~window.copy-map~1`
+
+Copy map puts a complete call `openWorld(start, goal, ...)` for the shown world on the clipboard (since 1.7.0): the start is the
+shown world as a text map with Karel, without robots; the goal is the same world with only walls and beepers, followed by
+`karelAt(x, y, direction)` for Karel and one `robotAt(x, y, direction)` per shown robot, robot 1 first. Pasted into a program
+with `import static karel.Karel.*;` and `import karel.Direction;`, the call compiles and its goal is the shown world.
 
 Needs: impl
 
@@ -331,11 +343,11 @@ Covers:
 
 * `feat~robots~1`
 
-`req~robot.goal~1`
+`req~robot.goal~2`
 
 A goal map can name robots in lines after the map, `robot n at (x, y) facing d` (as printed by `toString`, the colour in brackets is
 optional); robot n is the n-th robot the program creates. The goal is reached only if every named robot exists and stands there,
-facing that way; robots without a line may end anywhere. Show goal draws the named robots, Copy map writes a line per shown robot.
+facing that way; robots without a line may end anywhere. Show goal draws the named robots.
 
 Needs: impl
 
@@ -355,6 +367,19 @@ Needs: impl
 Covers:
 
 * `feat~robots~1`
+
+`req~karel.goal-typed~1`
+
+`openWorld(start, goal, karelAt(x, y, direction))` gives Karel's goal position as a value of the record `KarelGoal` instead of a
+Karel character in the goal map; the goal map then shows only walls and beepers, and a digit on Karel's goal cell is the number of
+beepers under Karel, so no line `karel on n` is needed. A goal map that has a Karel together with `karelAt`, a goal outside the map
+or on a wall, a negative coordinate and a missing direction stop the program with a message.
+
+Needs: impl
+
+Covers:
+
+* `feat~worlds~1`
 
 `req~robot.world-without-karel~1`
 
